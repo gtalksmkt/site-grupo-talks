@@ -47,7 +47,7 @@ window.SITE = {
       cta: 'Conhecer o curso', link: '#/curso/teme-2027', cta2: 'Falar com a central', link2: 'whatsapp',
       image: 'img/teme-1.jpg', imageMobile: '', focus: '62% 40%', side: 'left', shade: 70 },
     { id: 'b-atualiza', active: true, brand: 'emergency', tone: 'dark',
-      eyebrow: 'Novo', title: 'Atualiza Talks ME',
+      eyebrow: 'Novo', title: 'Atualiza Talks ME', logo: 'img/atualiza-logo-branca.png',
       subtitle: 'Toda segunda, o que mudou nas diretrizes e o que muda na sua conduta no plantão.',
       cta: 'Quero me atualizar', link: '#/curso/atualiza', cta2: '', link2: '',
       image: 'img/atualiza.jpg', imageMobile: 'img/atualiza-m.jpg', focus: '70% 50%', side: 'left', shade: 55 },
@@ -117,6 +117,7 @@ window.SITE = {
 
     /* ----- Online ----- */
     { id: 'atualiza', brand: 'emergency', kind: 'online', tone: 'red', featured: true, wordmark: 'Atualiza', name: 'Atualiza Talks ME',
+      logo: 'img/atualiza-logo-branca.png', logoDark: 'img/atualiza-logo-preta.png',
       buy: [{ label: 'Sou médico', link: 'https://emergencytalks.com.br/?add-to-cart=28058' }, { label: 'Sou residente', link: 'https://emergencytalks.com.br/?add-to-cart=28157' }],
       tagline: 'Toda segunda, o que mudou na emergência',
       image: 'img/atualiza.jpg', imageMobile: 'img/atualiza-m.jpg', focus: '70% 50%', badge: 'Novo',

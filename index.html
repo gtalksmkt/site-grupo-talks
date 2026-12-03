@@ -131,6 +131,7 @@ textarea.field{padding:12px 14px;min-height:84px;resize:vertical;line-height:1.4
 .bn-sub{margin-top:16px;font-size:clamp(15px,1.55cqi,19px);line-height:1.5;color:rgba(255,255,255,.88);max-width:520px;text-wrap:pretty}
 .bn-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .bn-tone{display:none}
+.bn-logo img{display:block;height:clamp(64px,10cqi,120px);width:auto;max-width:100%;margin-left:-.06em}
 @container (max-width:720px){
   .bn{border-radius:28px}
   .bn-in{display:block;min-height:0}
@@ -140,6 +141,9 @@ textarea.field{padding:12px 14px;min-height:84px;resize:vertical;line-height:1.4
   .bn-tone{display:block;position:absolute;inset:0;background:var(--tbg)}
   .bn-copy>*:not(.bn-tone){position:relative}
   .bn-title{font-size:clamp(28px,9cqi,40px)}
+  .bn-logo img{height:clamp(56px,19cqi,80px)}
+  /* logo com partes vermelhas: no celular a faixa de texto fica escura para a logo aparecer inteira */
+  .has-logo .bn-copy{--tbg:radial-gradient(90% 80% at 100% 0%,rgba(245,22,39,.45) 0%,rgba(245,22,39,0) 70%),#1F1F1F;--tfg:#FFFFFF;--tc:#F51627}
   .bn-sub{font-size:15px;color:inherit;opacity:.88;margin-top:10px}
   .bn-ctas{margin-top:20px}
   .bn-brand .bmark .flower{fill:currentColor}
@@ -405,7 +409,7 @@ const Banner = ({ b, mode = 'auto', active = true, eager }) => {
     : mode === 'desktop'
       ? html`<img src=${b.image} alt="" style=${{ objectPosition: b.focus }} />`
       : html`<picture><source media="(max-width: 720px)" srcset=${mob} /><img src=${b.image} alt="" loading=${eager ? 'eager' : 'lazy'} style=${{ objectPosition: b.imageMobile ? b.focus : b.focus }} /></picture>`;
-  return html`<article class=${'bn' + (active ? ' on' : '')} style=${{ '--a': shade, '--tbg': t.bg, '--tfg': t.fg, '--tc': t.c }} aria-roledescription="banner">
+  return html`<article class=${'bn' + (active ? ' on' : '') + (b.logo ? ' has-logo' : '')} style=${{ '--a': shade, '--tbg': t.bg, '--tfg': t.fg, '--tc': t.c }} aria-roledescription="banner">
     <div class="bn-in">
       <div class="bn-media">${img}<div class="bn-shade"></div></div>
       <div class="bn-copy">
@@ -414,7 +418,7 @@ const Banner = ({ b, mode = 'auto', active = true, eager }) => {
           ${b.eyebrow && html`<span class="tag bn-tag" style=${{ background: t.bg, color: t.fg }}>${b.eyebrow}</span>`}
           <${BrandMark} id=${b.brand} size=${14} />
         </div>
-        <h2 class="bn-title">${b.title}</h2>
+        ${b.logo ? html`<h2 class="bn-title bn-logo"><img src=${b.logo} alt=${b.title} /></h2>` : html`<h2 class="bn-title">${b.title}</h2>`}
         ${b.subtitle && html`<p class="bn-sub">${b.subtitle}</p>`}
         <div class="bn-ctas">
           ${b.cta && html`<button class="btn btn-white press" onClick=${() => go(b.link, b.title)}>${b.cta} ${I('arrow', 18)}</button>`}
@@ -813,7 +817,7 @@ const Curso = ({ id }) => {
   const ct = toneOf(c);
   const promo = S.promos.find((p) => p.course === id);
   const related = courses().filter((x) => x.brand === c.brand && x.id !== id).slice(0, 3);
-  const asBanner = { id: c.id, brand: c.brand, tone: c.tone || b.tone, eyebrow: c.badge || KINDS[c.kind], title: c.name, subtitle: c.tagline, cta: c.cta, link: c.link, cta2: c.link === 'whatsapp' ? '' : 'Tirar dúvidas', link2: 'whatsapp', image: c.image, imageMobile: c.imageMobile || '', focus: c.focus || '50% 50%', side: 'left', shade: 72 };
+  const asBanner = { id: c.id, brand: c.brand, tone: c.tone || b.tone, eyebrow: c.badge || KINDS[c.kind], title: c.name, logo: c.logo || '', subtitle: c.tagline, cta: c.cta, link: c.link, cta2: c.link === 'whatsapp' ? '' : 'Tirar dúvidas', link2: 'whatsapp', image: c.image, imageMobile: c.imageMobile || '', focus: c.focus || '50% 50%', side: 'left', shade: 72 };
   return html`<div class="view">
     <section class="wrap" style=${{ paddingTop: '22px' }}>
       <nav aria-label="Você está em" style=${{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '13.5px', fontWeight: 700, color: 'var(--muted)', margin: '6px 0 14px', flexWrap: 'wrap' }}>
@@ -1181,6 +1185,7 @@ const Editor = () => {
           <h3 style=${{ fontSize: '17px', fontWeight: 800, marginTop: '4px' }}>Texto do banner</h3>
           <div class="two">${F('Selo', 'eyebrow', b, upd, { ph: 'Ex.: Inscrições abertas' })}${Sel('Marca', 'brand', b, upd, brandOpts)}</div>
           ${F('Nome do produto', 'title', b, upd)}
+          ${F('Logo do produto (PNG transparente, opcional: aparece no lugar do nome)', 'logo', b, upd, { ph: 'Ex.: img/atualiza-logo-branca.png' })}
           ${F('Frase de apoio', 'subtitle', b, upd, { area: true })}
           <div class="two">${F('Botão principal', 'cta', b, upd)}${F('Link do botão', 'link', b, upd, { hint: 'Página do site (#/curso/tep), link externo ou whatsapp' })}</div>
           <div class="two">${F('Segundo botão (opcional)', 'cta2', b, upd)}${F('Link do segundo botão', 'link2', b, upd)}</div>
