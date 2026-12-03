@@ -113,7 +113,7 @@ window.SITE = {
       desc: 'Imersão de dois dias em ultrassom à beira do leito, em São Paulo, com estações práticas em modelo e casos reais.',
       includes: ['Dois dias de prática', 'Estações em modelo vivo', 'Casos reais discutidos', 'Certificado'],
       forWho: ['Emergencistas e intensivistas', 'Quem quer decidir na hora com imagem'],
-      format: 'Presencial', price: 'R$ 2.799,90', installments: '', cta: 'Garantir minha vaga', link: 'https://emergencytalks.com.br/?add-to-cart=28097' },
+      format: 'Presencial', price: 'R$ 2.799,90', installments: '6x de R$ 466,65', cta: 'Garantir minha vaga', link: 'https://emergencytalks.com.br/?add-to-cart=28097' },
 
     /* ----- Online ----- */
     { id: 'atualiza', brand: 'emergency', kind: 'online', tone: 'red', featured: true, wordmark: 'Atualiza', name: 'Atualiza Talks ME',
@@ -166,11 +166,11 @@ window.SITE = {
   /* ---------- Promoções ---------- */
   promos: [
     { id: 'p-tep', brand: 'ped', course: 'tep', label: 'Lote promocional', title: 'Preparatório TEP no 1º lote',
-      text: '1º lote: 6x de R$ 466,65 sem juros ou R$ 2.799,90 à vista. O valor sobe a cada lote.', ends: '2026-12-15T23:59:00', code: '' },
+      text: '1º lote: 6x de R$ 466,65 sem juros. O valor sobe a cada lote.', ends: '2026-12-15T23:59:00', code: '' },
     { id: 'p-atualiza', brand: 'emergency', course: 'atualiza', label: 'Condição de lançamento', title: 'Atualiza Talks ME',
       text: 'Adesão de R$ 99,90 no primeiro mês. Depois, R$ 299,90/mês (residentes: R$ 199,90).', ends: '', code: '' },
     { id: 'p-pocus', brand: 'emergency', course: 'big-pocus', label: 'Últimas vagas', title: 'The Big Pocus · São Paulo',
-      text: 'De R$ 2.999,90 por R$ 2.799,90. Turma com número limitado de estações por aluno.', ends: '', code: '' }
+      text: 'Em até 6x de R$ 466,65. Turma com número limitado de estações por aluno.', ends: '', code: '' }
   ],
 
   /* ---------- Lives abertas ---------- */

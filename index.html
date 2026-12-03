@@ -842,7 +842,6 @@ const Curso = ({ id }) => {
         <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}><${BrandMark} id=${c.brand} /><span class="tag" style=${{ background: ct.bg, color: ct.fg }}>${c.format}</span></div>
         <div style=${{ marginTop: '20px', fontSize: '14px', fontWeight: 700, color: 'var(--muted)' }}>${c.installments ? 'Em até' : 'Investimento'}</div>
         <div style=${{ fontSize: '34px', fontWeight: 800, letterSpacing: '-.03em', marginTop: '2px' }}>${c.installments || c.price}</div>
-        ${c.installments && html`<div style=${{ fontSize: '14.5px', color: 'var(--muted)', fontWeight: 600, marginTop: '4px' }}>ou ${c.price} à vista</div>`}
         ${promo && html`<div style=${{ marginTop: '18px', padding: '14px', borderRadius: '18px', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>
           <div style=${{ fontSize: '13px', fontWeight: 800, color: '#F51627', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>${I('tag', 15)} ${promo.label}${promo.ends ? ' · termina em' : ''}</div><${Countdown} ends=${promo.ends} /></div>`}
         ${buyOpts(c).map((o, k) => html`<button class=${'btn press ' + (k === 0 ? 'btn-red' : 'btn-line')} style=${{ width: '100%', marginTop: k === 0 ? '20px' : '10px' }} onClick=${() => go(o.link, c.name)}>${o.link === 'whatsapp' ? I('wa', 18) : null}${o.label} ${o.link === 'whatsapp' ? null : I('arrow', 18)}</button>`)}
@@ -1219,7 +1218,7 @@ const Editor = () => {
           <div class="two">${F('Texto grande do card (wordmark)', 'wordmark', c, updC)}${F('Selo', 'badge', c, updC)}</div>
           ${F('Linha de apoio', 'tagline', c, updC)}
           ${F('Descrição', 'desc', c, updC, { area: true })}
-          <div class="two">${F('Preço à vista', 'price', c, updC)}${F('Parcelamento', 'installments', c, updC)}</div>
+          <div class="two">${F('Preço (se não houver parcelamento)', 'price', c, updC)}${F('Parcelamento', 'installments', c, updC)}</div>
           <div class="two">${F('Texto do botão', 'cta', c, updC)}${F('Link do botão', 'link', c, updC, { hint: 'Checkout, página externa ou whatsapp' })}</div>
           <${ImagePicker} label="Foto do curso" value=${c.image} onChange=${(v) => updC({ image: v })} focus=${c.focus} onFocus=${(v) => updC({ focus: v })} hint="Clique na foto para marcar o ponto que nunca pode ser cortado." />
         </div>
