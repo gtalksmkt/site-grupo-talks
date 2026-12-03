@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupo Talks · Educação médica em Emergência, Intensiva, Pediatria e Clínica</title>
+<meta name="description" content="Cursos, preparatórios para prova de título, lives abertas e conteúdo das marcas Emergency Talks, Intensive Talks, Ped Talks e Clinic Talks.">
+<meta name="theme-color" content="#F51627">
+<link rel="icon" href="logo-light.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tema (mesmas variáveis do Portal do Aluno · Brandbook 2025) ===== */
+.theme-light{--bg:#F1F1F1;--card:rgba(255,255,255,.62);--card-strong:rgba(255,255,255,.92);--card2:rgba(255,255,255,.5);--chip:rgba(255,255,255,.7);--ink:#333333;--muted:#5E5E5E;--soft:#474747;--line:rgba(51,51,51,.12);--inv:#333333;--inv-fg:#FFFFFF;--link:#A50216;--shadow:rgba(51,51,51,.14);--glass-border:rgba(255,255,255,.85);--glass-hi:#FFFFFF;--glass-shadow:rgba(51,51,51,.08);--glass-spec:rgba(255,255,255,.8);--solid:#FFFFFF;--nav:rgba(255,255,255,.66)}
+.theme-dark{--bg:#1A1A1A;--card:rgba(54,54,54,.55);--card-strong:rgba(42,42,42,.92);--card2:rgba(255,255,255,.05);--chip:rgba(255,255,255,.08);--ink:#F1F1F1;--muted:#ABABAB;--soft:#D0D0D0;--line:rgba(241,241,241,.12);--inv:#F1F1F1;--inv-fg:#333333;--link:#FF8A93;--shadow:rgba(0,0,0,.55);--glass-border:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.2);--glass-shadow:rgba(0,0,0,.35);--glass-spec:rgba(255,255,255,.16);--solid:#262626;--nav:rgba(38,38,38,.62)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#F1F1F1;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif}
+body.dark{background:#1A1A1A}
+.theme{min-height:100vh;background:var(--bg);color:var(--ink);transition:background-color .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:3px solid rgba(245,22,39,.6);outline-offset:3px}
+img{max-width:100%}
+.theme-light .lg-d,.theme-dark .lg-l{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.08}
+p{margin:0}
+
+/* ===== Vidro (portal) ===== */
+.glass{position:relative;isolation:isolate;-webkit-backdrop-filter:blur(24px) saturate(185%);backdrop-filter:blur(24px) saturate(185%);box-shadow:inset 0 0 0 1px var(--glass-border),inset 0 1.5px 0 var(--glass-hi),inset 0 -8px 16px -12px var(--glass-hi),0 10px 30px var(--glass-shadow)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,var(--glass-spec) 0%,transparent 38%);opacity:.55}
+
+/* ===== Movimento ===== */
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px var(--shadow)}
+.card:active{transform:translateY(-2px) scale(.98);transition-duration:.12s}
+.zoom{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .zoom{transform:scale(1.06)}
+.press{transition:transform .15s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,box-shadow .25s,border-color .25s}
+.press:hover{box-shadow:0 8px 20px var(--shadow)}
+.press:active{transform:scale(.96)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;padding:6px 20px 26px;margin:0 -20px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:none}
+.toast{animation:toast .4s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes toast{from{opacity:0;transform:translate(-50%,24px) scale(.9)}}
+.drop{animation:drop .22s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.livedot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#F51627}
+.livedot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#F51627;animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+.bn-prog{animation:bnprog 6.5s linear forwards}
+@keyframes bnprog{from{width:0}to{width:100%}}
+.paused .bn-prog{animation-play-state:paused}
+.view{animation:view .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes view{from{opacity:0;transform:translateY(10px)}}
+
+/* ===== Botões e chips ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:800;font-size:15px;white-space:nowrap}
+.btn-red{background:#F51627;color:#FFFFFF}
+.btn-red:hover{background:#A50216}
+.btn-ink{background:var(--inv);color:var(--inv-fg)}
+.btn-white{background:#FFFFFF;color:#333333}
+.btn-ghost{background:var(--chip);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-glass{background:rgba(255,255,255,.16);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn-sm{min-height:38px;padding:0 16px;font-size:13.5px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--inv);color:var(--inv-fg);box-shadow:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.field{width:100%;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea.field{padding:12px 14px;min-height:84px;resize:vertical;line-height:1.45}
+.field:focus{border-color:#F51627;box-shadow:0 0 0 3px rgba(245,22,39,.18)}
+.lbl{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+
+/* ===== Navegação ===== */
+.nav{position:sticky;top:12px;z-index:40;margin:12px auto 0;max-width:1240px;padding:0 12px}
+.nav-in{display:flex;align-items:center;gap:8px;height:66px;padding:0 10px 0 18px;border-radius:24px;background:var(--nav)}
+.nav-links{display:flex;gap:2px;margin:0 auto}
+.nav-links a,.nav-links button{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--soft);background:none;border:0}
+.nav-links a:hover,.nav-links button:hover{background:var(--chip);color:var(--ink)}
+.nav-links a[aria-current="page"]{background:var(--inv);color:var(--inv-fg)}
+.megamenu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 40px));padding:12px;border-radius:26px;background:var(--solid);box-shadow:0 30px 70px var(--shadow),inset 0 0 0 1px var(--line);display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bottom-nav{display:none}
+@media (max-width:980px){
+  .nav-links,.nav-cta-desk{display:none !important}
+  .nav{top:10px}
+  .nav-in{height:60px;padding:0 8px 0 14px}
+  .bottom-nav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;height:68px;border-radius:24px;background:var(--nav);padding:6px;gap:2px}
+  .bottom-nav a,.bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;font-size:11.5px;font-weight:800;color:var(--muted);background:none;border:0}
+  .bottom-nav [aria-current="page"]{background:var(--chip);color:#F51627}
+  .theme{padding-bottom:96px}
+}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.5);animation:fade .2s both}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;background:var(--solid);color:var(--ink);padding:10px 18px calc(24px + env(safe-area-inset-bottom));animation:sheet .35s cubic-bezier(.2,.9,.25,1) both}
+@keyframes sheet{from{transform:translateY(100%)}}
+
+/* ===== Seções ===== */
+.sec{padding:64px 0 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sec-h h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.sec-h p{color:var(--muted);margin-top:6px;font-size:15.5px}
+.more{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;color:var(--ink);white-space:nowrap}
+.more:hover{color:#F51627}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.panel{border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ===== BANNER: foto e texto separados =====
+   O texto (selo, nome do produto, subtítulo e botões) é HTML.
+   No computador ele fica ao lado do ponto de foco da foto;
+   no celular a foto vai para cima e o texto para baixo, sem nunca cobrir nada. */
+.bn{container-type:inline-size;position:relative;border-radius:32px;overflow:hidden;isolation:isolate;background:#1A1A1A}
+.bn-in{position:relative;display:flex;align-items:center;min-height:560px}
+.bn-media{position:absolute;inset:0;overflow:hidden}
+.bn-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 7s ease-out}
+.bn.on .bn-media img{transform:scale(1.04)}
+.bn-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,18,var(--a)) 0%,rgba(18,18,18,calc(var(--a) * .78)) 34%,rgba(18,18,18,0) 68%)}
+.bn.right .bn-shade{transform:scaleX(-1)}
+.bn-copy{position:relative;max-width:600px;padding:56px 60px 84px;color:#FFFFFF}
+.bn.right .bn-in{justify-content:flex-end}
+.bn-brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bn-title{font-size:clamp(36px,5.6cqi,72px);font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.bn-sub{margin-top:16px;font-size:clamp(15px,1.55cqi,19px);line-height:1.5;color:rgba(255,255,255,.88);max-width:520px;text-wrap:pretty}
+.bn-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.bn-tone{display:none}
+@container (max-width:720px){
+  .bn{border-radius:28px}
+  .bn-in{display:block;min-height:0}
+  .bn-media{position:relative;inset:auto;aspect-ratio:4/3.3}
+  .bn-shade{background:linear-gradient(180deg,rgba(18,18,18,0) 55%,rgba(18,18,18,.25) 100%) !important;transform:none !important}
+  .bn-copy{max-width:none;padding:22px 22px 30px;color:var(--tfg)}
+  .bn-tone{display:block;position:absolute;inset:0;background:var(--tbg)}
+  .bn-copy>*:not(.bn-tone){position:relative}
+  .bn-title{font-size:clamp(28px,9cqi,40px)}
+  .bn-sub{font-size:15px;color:inherit;opacity:.88;margin-top:10px}
+  .bn-ctas{margin-top:20px}
+  .bn-brand .bmark .flower{fill:currentColor}
+  .bn-brand .bn-tag{background:var(--tfg)!important;color:var(--tc)!important}
+  .bn-ctas .btn{flex:1 1 auto}
+  .bn-ctas .btn-glass{background:rgba(0,0,0,.12);color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+}
+.car{display:grid;position:relative}
+.car>.slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.car>.slide.on{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+.car-ctrl{position:absolute;left:60px;bottom:30px;z-index:3;display:flex;align-items:center;gap:8px}
+.car-dot{position:relative;width:44px;height:6px;border-radius:3px;border:0;padding:0;background:rgba(255,255,255,.32);overflow:hidden}
+.car-dot i{position:absolute;inset:0 auto 0 0;width:0;background:#FFFFFF;border-radius:3px}
+.car-dot.done i{width:100%}
+.car-arrows{position:absolute;right:24px;bottom:22px;z-index:3;display:flex;gap:8px}
+.car-arrows button{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:720px){
+  .car-ctrl{position:static;justify-content:center;margin-top:14px}
+  .car-dot{background:var(--line)}
+  .car-dot i{background:#F51627}
+  .car-arrows{display:none}
+}
+
+/* ===== Cards ===== */
+.prep{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/1.08;padding:22px;border-radius:30px;overflow:hidden;text-align:left;border:0;width:100%}
+.prep .wm{font-size:clamp(46px,6.2vw,76px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.prep .wm.long{font-size:clamp(32px,4vw,46px);letter-spacing:-.035em}
+.prep .sub{margin-top:10px;font-size:14px;font-weight:600;opacity:.86;line-height:1.35}
+.cc{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--card-strong);text-align:left;border:0;padding:0;width:100%;color:var(--ink);isolation:isolate}
+.cc-media{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:#1A1A1A}
+.cc-media img{width:100%;height:100%;object-fit:cover;display:block}
+.cc-badge{position:absolute;left:10px;top:10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cc-body{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;flex:1}
+.cc-name{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.cc-name:hover{text-decoration:underline;text-underline-offset:3px}
+.cc-tag{font-size:13.5px;line-height:1.35;opacity:.86;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}
+.cc-btns .btn{min-height:42px;padding:0 10px;font-size:13.5px;gap:6px}
+.cc-buy{background:var(--on);color:var(--on-fg)}
+.cc-buy:hover{filter:brightness(.94)}
+.cc-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.cc-line:hover{background:rgba(255,255,255,.14)}
+.cc-more{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;font-size:13px;font-weight:800;opacity:.9}
+.cc-more:hover{text-decoration:underline}
+/* Premium: dourado em vidro líquido */
+.gold-glass{box-shadow:inset 0 0 0 1px rgba(255,246,214,.85),inset 0 2px 0 rgba(255,255,255,.9),inset 0 -10px 24px -14px rgba(255,255,255,.7),0 14px 34px rgba(168,122,34,.35)}
+.gold-glass::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;background-position:150% 0;animation:goldshine 4.5s ease-in-out infinite}
+@keyframes goldshine{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
+.gold-glass .cc-body{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%)}
+.gold-glass .cc-buy{background:#2A1F05;color:#F7E3A1}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px #F51627;color:#F51627}
+.shelf{gap:18px;padding-bottom:30px}
+.shelf>*{flex:0 0 calc((100% - 54px) / 4)}
+@media (max-width:1100px){.shelf>*{flex-basis:calc((100% - 36px) / 3)}}
+@media (max-width:820px){.shelf>*{flex-basis:calc((100% - 18px) / 2)}}
+@media (max-width:560px){.shelf>*{flex-basis:84%}.shelf-arrow{display:none !important}}
+.testi>*{flex-basis:calc((100% - 36px) / 3) !important}
+@media (max-width:1100px){.testi>*{flex-basis:calc((100% - 18px) / 2) !important}}
+@media (max-width:560px){.testi>*{flex-basis:86% !important}}
+.shelf-arrow:disabled{opacity:.35;cursor:default;box-shadow:inset 0 0 0 1px var(--line) !important}
+.bdot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.bmark{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13px;letter-spacing:-.01em}
+@media (max-width:560px){.brandrow a{flex-direction:column;align-items:flex-start !important;gap:10px !important;padding:14px !important}.brandrow a>svg{display:none}.brandrow a span span:last-child{font-size:12px !important}}
+.bmark b{font-weight:800}.bmark span{font-weight:500;opacity:.8}
+
+/* ===== Blog ===== */
+.post-body{font-size:18px;line-height:1.75;color:var(--soft)}
+.post-body p{margin:0 0 20px}
+.post-body h2{font-size:25px;font-weight:800;color:var(--ink);margin:36px 0 12px;line-height:1.2}
+.post-body blockquote{margin:30px 0;padding:6px 0 6px 22px;border-left:4px solid #F51627;font-size:22px;font-weight:700;line-height:1.4;color:var(--ink)}
+
+/* ===== Quiz ===== */
+.qopt{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 18px;border-radius:20px;border:0;background:var(--card-strong);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;color:var(--ink)}
+.qopt:hover{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.qopt[aria-checked="true"]{box-shadow:inset 0 0 0 2.5px #F51627;background:var(--card-strong)}
+.qopt .k{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);font-weight:800;font-size:14px}
+.qopt[aria-checked="true"] .k{background:#F51627;color:#FFFFFF;box-shadow:none}
+
+/* ===== Editor ===== */
+.ed{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.ed-list button{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:16px;border:0;background:none;text-align:left;color:var(--ink)}
+.ed-list button[aria-current="true"]{background:var(--inv);color:var(--inv-fg)}
+.ed-list img{width:56px;height:40px;object-fit:cover;border-radius:10px;flex:none}
+.frame-desk{width:100%;overflow:hidden;border-radius:18px;background:#000;position:relative}
+.frame-desk>div{width:1200px;transform-origin:0 0}
+.phone{width:340px;max-width:100%;margin:0 auto;padding:12px;border-radius:44px;background:#111111;box-shadow:0 30px 60px var(--shadow),inset 0 0 0 2px #333333}
+.phone-scr{border-radius:34px;overflow:hidden;background:var(--bg);max-height:640px;overflow-y:auto;scrollbar-width:none}
+.phone-scr::-webkit-scrollbar{display:none}
+.focus-pick{position:relative;border-radius:14px;overflow:hidden;cursor:crosshair;background:#000}
+.focus-pick img{display:block;width:100%;max-height:220px;object-fit:contain}
+.focus-pick i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #FFFFFF;box-shadow:0 0 0 2px #F51627,0 4px 12px rgba(0,0,0,.5);pointer-events:none}
+@media (max-width:1100px){.ed{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+
+/* ===== Rodapé ===== */
+.foot{margin-top:90px;padding:56px 0 40px;background:#1A1A1A;color:#D0D0D0}
+.theme-dark .foot{background:#111111}
+.foot a:hover{color:#FFFFFF}
+.foot h4{color:#FFFFFF;font-size:14px;margin-bottom:14px;letter-spacing:.02em}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+
+.proto{position:fixed;right:14px;bottom:14px;z-index:44;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:0;background:#F5EE16;color:#333333;font-weight:800;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media (max-width:980px){.proto{bottom:94px;width:46px;height:46px;padding:0;justify-content:center;font-size:0;gap:0}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .rise,.toast,.drop,.view,.bn-prog,.livedot::after,.sheet,.gold-glass::after{animation:none !important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .card,.zoom,.press,.bn-media img,.car>.slide{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="conteudo.js"></script>
+<script type="module">
+import { html, render, useState, useEffect, useRef, useMemo } from 'https://unpkg.com/htm@3.1.1/preact/standalone.module.js';
+
+const S = window.SITE;
+
+/* ===== Degradês por marca (os mesmos do portal do aluno, só cores do brandbook) ===== */
+const A = {
+  red:   { bg: 'radial-gradient(120% 90% at 0% 0%, rgba(255,103,0,0.85) 0%, rgba(255,103,0,0) 55%), radial-gradient(120% 120% at 50% 115%, #A50216 0%, rgba(165,2,22,0) 60%), #F51627', fg: '#FFFFFF', c: '#F51627' },
+  green: { bg: 'radial-gradient(120% 90% at 0% 0%, #EAFF29 0%, rgba(234,255,41,0) 60%), radial-gradient(120% 120% at 100% 115%, rgba(51,51,51,0.18) 0%, rgba(51,51,51,0) 60%), #92FF29', fg: '#333333', c: '#92FF29' },
+  blue:  { bg: 'radial-gradient(120% 90% at 100% 0%, #00E9F4 0%, rgba(0,233,244,0) 55%), radial-gradient(120% 120% at 50% 115%, rgba(51,51,51,0.45) 0%, rgba(51,51,51,0) 60%), #0074F2', fg: '#FFFFFF', c: '#0074F2' },
+  cyan:  { bg: 'radial-gradient(120% 90% at 0% 0%, #F1F1F1 0%, rgba(241,241,241,0) 50%), radial-gradient(120% 120% at 100% 110%, #0074F2 0%, rgba(0,116,242,0) 60%), #00E9F4', fg: '#333333', c: '#00E9F4' },
+  lime:  { bg: 'radial-gradient(120% 90% at 100% 0%, #F5EE16 0%, rgba(245,238,22,0) 60%), radial-gradient(120% 120% at 0% 115%, #92FF29 0%, rgba(146,255,41,0) 60%), #EAFF29', fg: '#333333', c: '#EAFF29' },
+  dark:  { bg: 'radial-gradient(90% 80% at 100% 0%, rgba(245,22,39,0.5) 0%, rgba(245,22,39,0) 70%), radial-gradient(90% 80% at 0% 100%, #363636 0%, rgba(54,54,54,0) 70%), #333333', fg: '#FFFFFF', c: '#333333' },
+  gold:  { bg: 'radial-gradient(90% 70% at 18% 0%, rgba(255,246,214,0.95) 0%, rgba(255,246,214,0) 55%), radial-gradient(120% 100% at 100% 100%, rgba(110,79,18,0.85) 0%, rgba(110,79,18,0) 60%), linear-gradient(135deg, #E9C46A 0%, #C9962E 45%, #F3DC94 70%, #A87A22 100%)', fg: '#2A1F05', c: '#C9962E' },
+  purple: { bg: 'radial-gradient(120% 90% at 0% 0%, rgba(176,124,255,0.9) 0%, rgba(176,124,255,0) 55%), radial-gradient(120% 120% at 100% 115%, #2E0B63 0%, rgba(46,11,99,0) 60%), #6A24D6', fg: '#FFFFFF', c: '#6A24D6' },
+  wine:  { bg: 'radial-gradient(120% 90% at 0% 0%, rgba(165,2,22,0.75) 0%, rgba(165,2,22,0) 55%), radial-gradient(120% 120% at 100% 115%, #2A0805 0%, rgba(42,8,5,0) 60%), #5C1410', fg: '#FFFFFF', c: '#5C1410' }
+};
+const isSoon = (b) => !S.courses.some((c) => c.brand === b.id);
+const soonTag = (b, big) => isSoon(b) ? html`<span class="tag" style=${{ marginLeft: big ? 0 : '8px', height: big ? '30px' : '20px', fontSize: big ? '12px' : '10px', background: '#F5EE16', color: '#333333', alignSelf: 'flex-start', verticalAlign: 'middle' }}>Em breve</span>` : null;
+const toneOf = (c) => A[c.tone] || A[brandOf(c.brand).tone] || A.dark;
+const TONES = [['red', 'Vermelho (Emergency)'], ['dark', 'Grafite'], ['blue', 'Azul (Ped)'], ['cyan', 'Ciano'], ['green', 'Verde (Intensive)'], ['lime', 'Amarelo-limão (Clinic)'], ['gold', 'Dourado (Premium)'], ['purple', 'Roxo (POCUS)'], ['wine', 'Vinho (Choque)']];
+const GRUPO = { id: 'grupo', name: 'Grupo Talks', short: 'Grupo', tone: 'dark', color: '#F51627' };
+const brandOf = (id) => S.brands.find((b) => b.id === id) || GRUPO;
+const KINDS = { prep: 'Prova de título', online: 'Online', presencial: 'Presencial', gratuito: 'Gratuito' };
+
+/* ===== Conteúdo editável (o editor salva neste navegador) ===== */
+const KEY_B = 'gt-site-banners-v1', KEY_C = 'gt-site-courses-v1';
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const store = {
+  banners: load(KEY_B, S.banners),
+  courseEdits: load(KEY_C, {}),
+  subs: new Set(),
+  set(patch) { Object.assign(this, patch); this.subs.forEach((f) => f()); }
+};
+const useStore = () => { const [, f] = useState(0); useEffect(() => { const s = () => f((n) => n + 1); store.subs.add(s); return () => store.subs.delete(s); }, []); return store; };
+const courses = () => S.courses.map((c) => ({ ...c, ...(store.courseEdits[c.id] || {}) }));
+const courseById = (id) => courses().find((c) => c.id === id);
+
+/* ===== Utilidades ===== */
+const wa = (msg) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
+const isTodo = (s) => typeof s === 'string' && /^\[.*\]$/.test(s.trim());
+let toastFn = () => {};
+const go = (link, label) => {
+  if (!link) return;
+  if (link === 'whatsapp') { window.open(wa(`Olá! Vim pelo site e quero saber mais sobre: ${label || 'os cursos'}.`), '_blank', 'noopener'); return; }
+  if (isTodo(link)) { toastFn(`No site real, este botão leva para ${link}`); return; }
+  if (link.startsWith('#')) { location.hash = link; return; }
+  window.open(link, '_blank', 'noopener');
+};
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const SEM = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const fmtDate = (s) => { const d = new Date(s); return `${d.getDate()} de ${MES[d.getMonth()]}${d.getFullYear() !== new Date().getFullYear() ? ' de ' + d.getFullYear() : ''}`; };
+const fmtTime = (s) => { const d = new Date(s); return `${String(d.getHours()).padStart(2, '0')}h${d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''}`; };
+const gcal = (l) => {
+  const d = new Date(l.date), e = new Date(+d + 90 * 60e3);
+  const z = (x) => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Live ' + brandOf(l.brand).name + ': ' + l.title)}&dates=${z(d)}/${z(e)}&details=${encodeURIComponent('Live aberta e gratuita do Grupo Talks.')}`;
+};
+const useNow = (ms = 1000) => { const [n, s] = useState(Date.now()); useEffect(() => { const t = setInterval(() => s(Date.now()), ms); return () => clearInterval(t); }, [ms]); return n; };
+const useReveal = (deps = []) => {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal:not(.in)');
+    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, deps);
+};
+
+/* ===== Ícones ===== */
+const P = {
+  search: html`<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>`,
+  sun: html`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>`,
+  moon: html`<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>`,
+  x: html`<path d="M6 6l12 12M18 6 6 18"/>`,
+  arrow: html`<path d="M5 12h14M13 6l6 6-6 6"/>`,
+  left: html`<path d="M15 6l-6 6 6 6"/>`,
+  right: html`<path d="M9 6l6 6-6 6"/>`,
+  down: html`<path d="M6 9l6 6 6-6"/>`,
+  up: html`<path d="M6 15l6-6 6 6"/>`,
+  home: html`<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>`,
+  grid: html`<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>`,
+  spark: html`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>`,
+  book: html`<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13v-3"/><path d="M9 8h6"/>`,
+  menu: html`<path d="M4 7h16M4 12h16M4 17h16"/>`,
+  live: html`<circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>`,
+  tag: html`<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>`,
+  cal: html`<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>`,
+  clock: html`<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>`,
+  play: html`<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>`,
+  check: html`<path d="m5 12 4.5 4.5L19 7"/>`,
+  edit: html`<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>`,
+  user: html`<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>`,
+  wa: html`<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-1.8-.9-.9.9a4 4 0 0 1-2.2-2.2l.9-.9-.9-1.8z" fill="currentColor" stroke="none"/>`,
+  ig: html`<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".8" fill="currentColor"/>`,
+  upload: html`<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>`,
+  dl: html`<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>`,
+  trash: html`<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>`,
+  plus: html`<path d="M12 5v14M5 12h14"/>`,
+  eye: html`<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>`,
+  eyeoff: html`<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/>`,
+  phone: html`<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>`,
+  desk: html`<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>`,
+  undo: html`<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>`
+};
+const I = (n, s = 20, sw = 2) => html`<svg aria-hidden="true" width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${sw} stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+
+/* Flor do Grupo Talks: vetor oficial (Flor-vetorizada.svg). Só a cor muda, nunca o formato. */
+const Flower = ({ size = 16, color = 'currentColor' }) => html`<svg class="flower" aria-hidden="true" width=${size} height=${Math.round(size * 71 / 74 * 10) / 10} viewBox="0 0 74 71" fill=${color}>
+  <path d="M 0.4,0.5 H 18.7 A 18.8,18.8 0 1 1 0.4,19.3 Z"/>
+  <path d="M 73.4,0.5 H 55.1 A 18.8,18.8 0 1 0 73.4,19.3 Z"/>
+  <path d="M 55.9,70.5 H 37.1 A 18.8,18.8 0 1 1 55.9,51.7 Z"/></svg>`;
+
+/* Marca escrita (flor + nome), na cor da marca ou branca */
+const BrandMark = ({ id, light, size = 13 }) => {
+  const b = brandOf(id);
+  const [w1] = b.name.split(' ');
+  return html`<span class="bmark" style=${{ fontSize: size + 'px', color: light ? '#FFFFFF' : 'inherit' }}>
+    <${Flower} size=${size + 3} color=${light ? '#FFFFFF' : b.color} />
+    <b>${w1.toLowerCase()}</b><span>talks</span></span>`;
+};
+
+/* ===== Rotas (#/pagina) ===== */
+const parse = () => { const h = (location.hash || '#/').slice(2).split('?')[0]; const [p = '', a = ''] = h.split('/'); return { page: p || 'home', arg: decodeURIComponent(a) }; };
+const useRoute = () => { const [r, s] = useState(parse()); useEffect(() => { const f = () => { s(parse()); window.scrollTo({ top: 0, behavior: 'instant' }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []); return r; };
+const NAV = [
+  { id: 'cursos', label: 'Cursos', href: '#/cursos' },
+  { id: 'marcas', label: 'Marcas', mega: true },
+  { id: 'promocoes', label: 'Condições especiais', href: '#/promocoes' },
+  { id: 'lives', label: 'Lives', href: '#/lives' },
+  { id: 'blog', label: 'Blog', href: '#/blog' },
+  { id: 'quiz', label: 'Qual curso é a sua cara?', href: '#/quiz' },
+  { id: 'sobre', label: 'Quem somos', href: '#/sobre' }
+];
+
+/* =====================================================================
+   BANNER — a peça principal do pedido
+   ===================================================================== */
+const Banner = ({ b, mode = 'auto', active = true, eager }) => {
+  const t = A[b.tone] || A.dark;
+  const shade = Math.max(0, Math.min(100, +b.shade || 0)) / 100;
+  const mob = b.imageMobile || b.image;
+  const img = mode === 'mobile'
+    ? html`<img src=${mob} alt="" style=${{ objectPosition: b.imageMobile ? '50% 50%' : b.focus }} />`
+    : mode === 'desktop'
+      ? html`<img src=${b.image} alt="" style=${{ objectPosition: b.focus }} />`
+      : html`<picture><source media="(max-width: 720px)" srcset=${mob} /><img src=${b.image} alt="" loading=${eager ? 'eager' : 'lazy'} style=${{ objectPosition: b.imageMobile ? b.focus : b.focus }} /></picture>`;
+  return html`<article class=${'bn' + (active ? ' on' : '')} style=${{ '--a': shade, '--tbg': t.bg, '--tfg': t.fg, '--tc': t.c }} aria-roledescription="banner">
+    <div class="bn-in">
+      <div class="bn-media">${img}<div class="bn-shade"></div></div>
+      <div class="bn-copy">
+        <div class="bn-tone" aria-hidden="true"></div>
+        <div class="bn-brand">
+          ${b.eyebrow && html`<span class="tag bn-tag" style=${{ background: t.bg, color: t.fg }}>${b.eyebrow}</span>`}
+          <${BrandMark} id=${b.brand} size=${14} />
+        </div>
+        <h2 class="bn-title">${b.title}</h2>
+        ${b.subtitle && html`<p class="bn-sub">${b.subtitle}</p>`}
+        <div class="bn-ctas">
+          ${b.cta && html`<button class="btn btn-white press" onClick=${() => go(b.link, b.title)}>${b.cta} ${I('arrow', 18)}</button>`}
+          ${b.cta2 && html`<button class="btn btn-glass press" onClick=${() => go(b.link2, b.title)}>${b.link2 === 'whatsapp' ? I('wa', 18) : null} ${b.cta2}</button>`}
+        </div>
+      </div>
+    </div>
+  </article>`;
+};
+
+const Hero = () => {
+  const st = useStore();
+  const list = st.banners.filter((b) => b.active);
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [tick, setTick] = useState(0);
+  const touch = useRef(null);
+  const n = list.length;
+  useEffect(() => { if (i >= n) setI(0); }, [n]);
+  useEffect(() => {
+    if (paused || n < 2) return;
+    const t = setTimeout(() => setI((x) => (x + 1) % n), 6500);
+    return () => clearTimeout(t);
+  }, [i, paused, n, tick]);
+  const to = (k) => { setI((k + n) % n); setTick((x) => x + 1); };
+  if (!n) return null;
+  return html`<section class=${'wrap rise' + (paused ? ' paused' : '')} style=${{ paddingTop: '22px' }} aria-label="Destaques"
+      onMouseEnter=${() => setPaused(true)} onMouseLeave=${() => setPaused(false)}
+      onTouchStart=${(e) => { touch.current = e.touches[0].clientX; }}
+      onTouchEnd=${(e) => { const d = e.changedTouches[0].clientX - (touch.current ?? 0); if (Math.abs(d) > 50) to(i + (d < 0 ? 1 : -1)); }}>
+    <div class="car">
+      ${list.map((b, k) => html`<div class=${'slide' + (k === i ? ' on' : '')} key=${b.id} aria-hidden=${k !== i}><${Banner} b=${b} active=${k === i} eager=${k === 0} /></div>`)}
+      ${n > 1 && html`<div class="car-arrows"><button aria-label="Anterior" onClick=${() => to(i - 1)}>${I('left')}</button><button aria-label="Próximo" onClick=${() => to(i + 1)}>${I('right')}</button></div>`}
+    </div>
+    ${n > 1 && html`<div class="car-ctrl" role="tablist">
+      ${list.map((b, k) => html`<button class=${'car-dot' + (k < i ? ' done' : '')} role="tab" aria-selected=${k === i} aria-label=${'Destaque ' + (k + 1) + ': ' + b.title} onClick=${() => to(k)}>${k === i ? html`<i class="bn-prog" key=${tick + '-' + i}></i>` : html`<i></i>`}</button>`)}
+    </div>`}
+  </section>`;
+};
+
+/* ===== Cards ===== */
+const PrepCard = ({ c }) => {
+  const t = toneOf(c);
+  return html`<a href=${'#/curso/' + c.id} class="prep card" style=${{ background: t.bg, color: t.fg }}>
+    <div style=${{ position: 'absolute', left: '22px', top: '20px', right: '20px', display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+      <${BrandMark} id=${c.brand} light=${t.fg === '#FFFFFF'} />
+      ${c.badge && html`<span class="tag" style=${{ background: t.fg === '#FFFFFF' ? 'rgba(255,255,255,.2)' : 'rgba(51,51,51,.12)' }}>${c.badge}</span>`}
+    </div>
+    <div class=${'wm' + (c.wordmark.length > 6 ? ' long' : '')}>${c.wordmark}</div>
+    <div class="sub">${c.tagline}</div>
+  </a>`;
+};
+
+/* Botões de compra de um curso: o padrão é "Comprar agora"; o Premium vai para a central;
+   um curso pode ter mais de uma opção (ex.: Atualiza → Sou médico / Sou residente). */
+const buyOpts = (c) => (c.buy && c.buy.length ? c.buy : [{
+  label: c.link === 'whatsapp' ? 'Falar com a central' : c.price === 'Gratuito' ? 'Acessar grátis' : 'Comprar agora',
+  link: c.link
+}]);
+/* Card de curso: foto + nome + subtítulo curto + botões, na cor do próprio curso */
+const CourseCard = ({ c }) => {
+  const t = toneOf(c);
+  const light = t.fg === '#FFFFFF';
+  const opts = buyOpts(c);
+  const href = '#/curso/' + c.id;
+  return html`<div class=${'cc card' + (c.tone === 'gold' ? ' gold-glass' : '')} style=${{ background: t.bg, color: t.fg, '--on': light ? '#FFFFFF' : '#1A1A1A', '--on-fg': light ? '#1A1A1A' : '#FFFFFF' }}>
+    <a href=${href} class="cc-media" tabindex="-1" aria-hidden="true">
+      <img class="zoom" src=${c.image} alt="" loading="lazy" style=${{ objectPosition: c.focus || '50% 50%' }} />
+      ${c.badge && html`<span class="tag cc-badge" style=${c.tone === 'gold' ? { background: 'linear-gradient(135deg,#FFF6D6,#E9C46A)', color: '#2A1F05' } : { background: t.c, color: t.fg }}>${c.premium ? I('spark', 13) : null}${c.badge}</span>`}
+    </a>
+    <div class="cc-body">
+      <a href=${href} class="cc-name">${c.name}</a>
+      <div class="cc-tag">${c.tagline}</div>
+      <div class="cc-btns">
+        ${opts.map((o, k) => html`<button class=${'btn press ' + (k === 0 ? 'cc-buy' : 'cc-line')} onClick=${() => go(o.link, c.name + (opts.length > 1 ? ' (' + o.label + ')' : ''))}>
+          ${o.link === 'whatsapp' ? I('wa', 17) : null}${o.label}</button>`)}
+        ${opts.length === 1 && html`<a class="btn press cc-line" href=${href}>Saiba mais</a>`}
+      </div>
+      ${opts.length > 1 && html`<a class="cc-more" href=${href}>Saiba mais ${I('arrow', 15)}</a>`}
+    </div>
+  </div>`;
+};
+
+/* Vitrine "Nossos cursos": categorias + setas para os lados */
+const SHELF_TABS = [
+  ['destaque', 'Destaque', (c) => c.featured],
+  ['prep', 'Prova de título', (c) => c.kind === 'prep'],
+  ...S.brands.filter((b) => S.courses.some((c) => c.brand === b.id)).map((b) => [b.id, b.name, (c) => c.brand === b.id, b.color]),
+  ['presencial', 'Presenciais', (c) => c.kind === 'presencial'],
+  ['online', 'Online', (c) => c.kind === 'online'],
+  ['gratuito', 'Gratuitos', (c) => c.kind === 'gratuito']
+];
+const Shelf = () => {
+  useStore();
+  const [tab, setTab] = useState('destaque');
+  const [edge, setEdge] = useState({ l: false, r: true });
+  const rail = useRef(null);
+  const [, , fn] = SHELF_TABS.find((t) => t[0] === tab);
+  const list = courses().filter(fn);
+  const sync = () => { const r = rail.current; if (!r) return; setEdge({ l: r.scrollLeft > 8, r: r.scrollLeft + r.clientWidth < r.scrollWidth - 8 }); };
+  useEffect(() => { const r = rail.current; r.scrollTo({ left: 0, behavior: 'instant' }); sync(); const ro = new ResizeObserver(sync); ro.observe(r); return () => ro.disconnect(); }, [tab]);
+  const by = (d) => { const r = rail.current; const card = r.firstElementChild; const step = card ? card.getBoundingClientRect().width + 18 : r.clientWidth; r.scrollBy({ left: d * step * Math.max(1, Math.floor(r.clientWidth / step)), behavior: 'smooth' }); };
+  return html`<section class="wrap sec reveal" id="cursos">
+    <div class="sec-h">
+      <div><h2>Nossos cursos</h2><p>Escolha, compre e comece a estudar hoje</p></div>
+      <div style=${{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <a class="more" href="#/cursos" style=${{ marginRight: '6px' }}>Ver todos</a>
+        <button class="icon-btn press shelf-arrow" aria-label="Cursos anteriores" disabled=${!edge.l} onClick=${() => by(-1)}>${I('left')}</button>
+        <button class="icon-btn press shelf-arrow" aria-label="Próximos cursos" disabled=${!edge.r} onClick=${() => by(1)}>${I('right')}</button>
+      </div>
+    </div>
+    <div class="rail" style=${{ gap: '8px', paddingTop: 0, paddingBottom: '18px' }} role="tablist" aria-label="Categorias de cursos">
+      ${SHELF_TABS.map(([id, label, , color]) => html`<button class="chip press" role="tab" aria-selected=${tab === id} aria-pressed=${tab === id} onClick=${() => setTab(id)}>${color ? html`<span class="bdot" style=${{ background: color }}></span>` : null}${label}</button>`)}
+    </div>
+    <div class="rail shelf" ref=${rail} onScroll=${sync} key=${tab}>
+      ${list.map((c) => html`<${CourseCard} c=${c} key=${c.id} />`)}
+    </div>
+  </section>`;
+};
+
+const Countdown = ({ ends, dark }) => {
+  const now = useNow(1000);
+  if (!ends) return html`<span class="tag" style=${{ background: '#FF6700', color: '#FFFFFF' }}>Vagas limitadas</span>`;
+  const ms = new Date(ends) - now;
+  if (ms <= 0) return html`<span class="tag" style=${{ background: 'var(--chip)' }}>Encerrada</span>`;
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+  const box = (v, l) => html`<div style=${{ minWidth: '52px', padding: '8px 6px', borderRadius: '14px', textAlign: 'center', background: dark ? 'rgba(255,255,255,.14)' : 'var(--chip)', boxShadow: dark ? 'none' : 'inset 0 0 0 1px var(--line)' }}>
+    <div style=${{ fontSize: '22px', fontWeight: 800, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>${String(v).padStart(2, '0')}</div>
+    <div style=${{ fontSize: '10.5px', fontWeight: 700, opacity: .75, marginTop: '4px', textTransform: 'uppercase', letterSpacing: '.06em' }}>${l}</div></div>`;
+  return html`<div style=${{ display: 'flex', gap: '6px' }} aria-label=${`Termina em ${d} dias e ${h} horas`}>${box(d, 'dias')}${box(h, 'horas')}${box(m, 'min')}${box(s, 'seg')}</div>`;
+};
+
+const PromoCard = ({ p, big }) => {
+  const c = courseById(p.course) || {};
+  const t = c.id ? toneOf(c) : A[brandOf(p.brand).tone];
+  const [copied, setCopied] = useState(false);
+  return html`<div class="card" style=${{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px', borderRadius: '28px', background: t.bg, color: t.fg, overflow: 'hidden', minHeight: big ? '300px' : '280px' }}>
+    <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+      <span class="tag" style=${{ background: t.fg === '#FFFFFF' ? 'rgba(255,255,255,.2)' : 'rgba(51,51,51,.12)' }}>${I('tag', 14)} ${p.label}</span>
+      <${BrandMark} id=${p.brand} light=${t.fg === '#FFFFFF'} />
+    </div>
+    <div>
+      <h3 style=${{ fontSize: big ? '30px' : '25px', fontWeight: 800 }}>${p.title}</h3>
+      <p style=${{ marginTop: '8px', fontSize: '15px', lineHeight: 1.5, opacity: .9 }}>${p.text}</p>
+    </div>
+    <div style=${{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <${Countdown} ends=${p.ends} dark=${t.fg === '#FFFFFF'} />
+      <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        ${p.code && html`<button class="btn btn-sm press" style=${{ background: 'transparent', color: 'inherit', boxShadow: 'inset 0 0 0 1.5px currentColor' }}
+          onClick=${() => { navigator.clipboard?.writeText(p.code); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>${copied ? 'Copiado!' : 'Cupom ' + p.code}</button>`}
+        <a href=${'#/curso/' + p.course} class="btn btn-sm press" style=${{ background: t.fg, color: t.fg === '#FFFFFF' ? '#333333' : '#FFFFFF' }}>Aproveitar ${I('arrow', 16)}</a>
+      </div>
+    </div>
+  </div>`;
+};
+
+const LiveCard = ({ l, past }) => {
+  const b = brandOf(l.brand), d = new Date(l.date);
+  const now = useNow(30000);
+  const soon = !past && d - now < 864e5 && d - now > -2 * 36e5;
+  return html`<div class="card" style=${{ display: 'flex', flexDirection: 'column', borderRadius: '26px', overflow: 'hidden', background: 'var(--card-strong)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>
+    <div style=${{ position: 'relative', aspectRatio: '16/9', background: '#333333', overflow: 'hidden' }}>
+      <img src=${l.image} alt="" loading="lazy" style=${{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: past ? 'grayscale(.2)' : 'none' }} />
+      <div style=${{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6))' }}></div>
+      <div style=${{ position: 'absolute', left: '12px', top: '12px', display: 'flex', gap: '6px' }}>
+        ${past ? html`<span class="tag" style=${{ background: 'rgba(26,26,26,.7)', color: '#FFFFFF' }}>${I('play', 12)} Gravada</span>`
+          : html`<span class="tag" style=${{ background: '#F51627', color: '#FFFFFF' }}>${soon ? html`<span class="livedot" style=${{ background: '#FFFFFF' }}></span>` : null} ${soon ? 'Em breve' : 'Ao vivo · grátis'}</span>`}
+      </div>
+      ${!past && html`<div style=${{ position: 'absolute', right: '12px', top: '12px', width: '58px', padding: '6px 0', borderRadius: '14px', background: '#FFFFFF', color: '#333333', textAlign: 'center' }}>
+        <div style=${{ fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase', color: '#F51627' }}>${MES[d.getMonth()]}</div>
+        <div style=${{ fontSize: '24px', fontWeight: 800, lineHeight: 1 }}>${d.getDate()}</div></div>`}
+      <div style=${{ position: 'absolute', left: '14px', bottom: '12px' }}><${BrandMark} id=${l.brand} light=${true} /></div>
+    </div>
+    <div style=${{ padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', gap: '8px', flex: 1 }}>
+      <div style=${{ fontSize: '17.5px', fontWeight: 800, lineHeight: 1.25 }}>${l.title}</div>
+      <div style=${{ fontSize: '13.5px', color: 'var(--muted)', fontWeight: 600 }}>${past ? 'Transmitida em ' + fmtDate(l.date) : `${SEM[d.getDay()]}, ${fmtDate(l.date)} · ${fmtTime(l.date)}`} · ${l.host}</div>
+      <div style=${{ display: 'flex', gap: '8px', marginTop: 'auto', paddingTop: '8px', flexWrap: 'wrap' }}>
+        ${past ? html`<button class="btn btn-sm btn-ink press" onClick=${() => go(l.link)}>${I('play', 14)} Assistir gravação</button>`
+          : html`<a class="btn btn-sm btn-red press" href=${gcal(l)} target="_blank" rel="noopener">${I('cal', 16)} Salvar na agenda</a>
+                 <button class="btn btn-sm btn-ghost press" onClick=${() => go(l.link)}>Ver detalhes</button>`}
+      </div>
+    </div>
+  </div>`;
+};
+
+const PostCard = ({ p, wide }) => html`<a href=${'#/post/' + p.slug} class="card" style=${{ display: 'flex', flexDirection: wide ? 'row' : 'column', borderRadius: '26px', overflow: 'hidden', background: 'var(--card-strong)', boxShadow: 'inset 0 0 0 1px var(--line)', flexWrap: 'wrap' }}>
+  <div style=${{ position: 'relative', flex: wide ? '1 1 340px' : 'none', aspectRatio: wide ? 'auto' : '16/10', minHeight: wide ? '280px' : 0, overflow: 'hidden', background: '#333333' }}>
+    <img class="zoom" src=${p.image} alt="" loading="lazy" style=${{ position: wide ? 'absolute' : 'static', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+  </div>
+  <div style=${{ flex: wide ? '1 1 340px' : 1, padding: wide ? '30px' : '16px 18px 20px', display: 'flex', flexDirection: 'column', gap: '10px', justifyContent: wide ? 'center' : 'flex-start' }}>
+    <div style=${{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', fontSize: '12.5px', fontWeight: 800, color: 'var(--muted)' }}>
+      <span style=${{ color: brandOf(p.brand).id === 'grupo' ? '#F51627' : 'inherit', display: 'inline-flex', alignItems: 'center', gap: '6px' }}><span class="bdot" style=${{ background: brandOf(p.brand).color }}></span>${p.category}</span>
+      <span>·</span><span>${p.read} min de leitura</span>
+    </div>
+    <div style=${{ fontSize: wide ? 'clamp(24px,2.6vw,32px)' : '19px', fontWeight: 800, lineHeight: 1.2, letterSpacing: '-.02em' }}>${p.title}</div>
+    <p style=${{ fontSize: wide ? '16.5px' : '14.5px', color: 'var(--muted)', lineHeight: 1.5 }}>${p.excerpt}</p>
+    ${wide && html`<span class="more" style=${{ marginTop: '6px' }}>Ler matéria ${I('arrow', 18)}</span>`}
+  </div>
+</a>`;
+
+const SecHead = ({ title, sub, href, label = 'Ver tudo' }) => html`<div class="sec-h">
+  <div><h2>${title}</h2>${sub && html`<p>${sub}</p>`}</div>
+  ${href && html`<a class="more" href=${href}>${label} ${I('arrow', 18)}</a>`}
+</div>`;
+
+/* ===== Páginas ===== */
+const Home = () => {
+  useStore(); useReveal([]);
+  const now = Date.now();
+  const upcoming = S.lives.filter((l) => new Date(l.date) > now - 2 * 36e5).sort((a, b) => new Date(a.date) - new Date(b.date));
+  const past = S.lives.filter((l) => new Date(l.date) <= now - 2 * 36e5).sort((a, b) => new Date(b.date) - new Date(a.date));
+  const posts = [...S.posts].sort((a, b) => b.date.localeCompare(a.date));
+  return html`<div class="view">
+    <${Hero} />
+
+    <section class="wrap sec reveal" style=${{ paddingTop: '34px' }}>
+      <div style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(calc(50% - 6px),230px),1fr))', gap: '12px' }} class="brandrow">
+        ${S.brands.map((b) => html`<a href=${'#/marca/' + b.id} class="card glass" style=${{ display: 'flex', alignItems: 'center', gap: '14px', padding: '16px 18px', borderRadius: '22px', background: 'var(--card)' }}>
+          <span style=${{ display: 'grid', placeItems: 'center', width: '46px', height: '46px', borderRadius: '15px', background: A[b.tone].bg, flex: 'none' }}><${Flower} size=${24} color="#FFFFFF" /></span>
+          <span style=${{ flex: 1, minWidth: 0 }}><span style=${{ display: 'block', fontWeight: 800, fontSize: '16px' }}>${b.name}</span><span style=${{ display: 'block', fontSize: '13px', color: 'var(--muted)', fontWeight: 600 }}>${b.area}${soonTag(b)}</span></span>
+          ${I('right', 18)}</a>`)}
+      </div>
+    </section>
+
+    <${Shelf} />
+
+    <section class="wrap sec reveal" style=${{ paddingTop: '38px' }}>
+      <a href="#/quiz" class="card" style=${{ position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '24px', padding: 'clamp(26px,4vw,48px)', borderRadius: '32px', background: A.dark.bg, color: '#FFFFFF', overflow: 'hidden' }}>
+        <div style=${{ maxWidth: '620px', position: 'relative' }}>
+          <span class="tag" style=${{ background: '#F5EE16', color: '#333333' }}>${I('spark', 14)} Quiz · 1 minuto</span>
+          <h2 style=${{ fontSize: 'clamp(30px,4.2vw,50px)', fontWeight: 800, marginTop: '16px' }}>Qual curso é a sua cara?</h2>
+          <p style=${{ marginTop: '12px', fontSize: '17px', lineHeight: 1.5, opacity: .86 }}>Responda 5 perguntas rápidas sobre a sua fase, área e objetivo. A gente mostra os cursos que combinam com você.</p>
+        </div>
+        <span class="btn btn-white" style=${{ position: 'relative' }}>Fazer o quiz ${I('arrow', 18)}</span>
+        <div aria-hidden="true" style=${{ position: 'absolute', right: '-40px', top: '-60px', display: 'flex', gap: '10px', transform: 'rotate(-12deg)', opacity: .9, pointerEvents: 'none' }}>
+          ${['red', 'blue', 'green', 'lime'].map((t, k) => html`<span style=${{ width: '64px', height: '64px', borderRadius: '20px', background: A[t].bg, transform: `translateY(${k * 26}px)` }}></span>`)}
+        </div>
+      </a>
+    </section>
+
+    <section class="wrap sec reveal">
+      <${SecHead} title="Condições especiais" sub="Fique de olho nos lotes: por tempo limitado" href="#/promocoes" />
+      <div class="grid" style=${{ gridTemplateColumns: 'repeat(auto-fill,minmax(320px,1fr))' }}>${S.promos.map((p) => html`<${PromoCard} p=${p} key=${p.id} />`)}</div>
+    </section>
+
+    <section class="wrap sec reveal">
+      ${upcoming.length
+        ? html`<${SecHead} title="Lives abertas" sub="Gratuitas, ao vivo, com os professores das nossas marcas" href="#/lives" label="Todas as lives" />
+          <div class="rail" style=${{ display: 'grid', gridAutoFlow: 'column', gridAutoColumns: 'minmax(280px,1fr)' }}>${upcoming.slice(0, 4).map((l) => html`<${LiveCard} l=${l} key=${l.id} />`)}</div>`
+        : html`<${SecHead} title="Confira as lives anteriores" sub="Ainda não há live marcada. Enquanto isso, assista às gravações." href="#/lives" label="Todas as lives" />
+          <div class="rail" style=${{ display: 'grid', gridAutoFlow: 'column', gridAutoColumns: 'minmax(280px,1fr)' }}>${past.slice(0, 4).map((l) => html`<${LiveCard} l=${l} past=${true} key=${l.id} />`)}</div>`}
+    </section>
+
+    <section class="wrap sec reveal">
+      <${SecHead} title="Blog" sub="Matérias para a prova, para o plantão e para a carreira" href="#/blog" label="Todas as matérias" />
+      <div style=${{ display: 'grid', gap: '18px' }}>
+        <${PostCard} p=${posts.find((p) => p.featured) || posts[0]} wide=${true} />
+        <div class="grid">${posts.filter((p) => !p.featured).slice(0, 3).map((p) => html`<${PostCard} p=${p} key=${p.slug} />`)}</div>
+      </div>
+    </section>
+
+    <${Testimonials} />
+    <${AboutStrip} />
+  </div>`;
+};
+
+const AboutStrip = () => html`<section class="wrap sec reveal">
+  <div class="panel" style=${{ padding: 'clamp(26px,4vw,52px)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: '32px', alignItems: 'center' }}>
+    <div>
+      <img src="logo-light.png" class="lg-l" alt="Grupo Talks" style=${{ height: '46px' }} /><img src="logo-dark.png" class="lg-d" alt="Grupo Talks" style=${{ height: '46px' }} />
+      <h2 style=${{ fontSize: 'clamp(26px,3.2vw,38px)', fontWeight: 800, marginTop: '20px' }}>${S.about.title}</h2>
+      <p style=${{ marginTop: '14px', fontSize: '16.5px', lineHeight: 1.6, color: 'var(--muted)' }}>${S.about.text}</p>
+      <a href="#/sobre" class="btn btn-ink press" style=${{ marginTop: '22px' }}>Conheça o Grupo Talks ${I('arrow', 18)}</a>
+    </div>
+    <div style=${{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+      ${S.about.numbers.map((x, k) => html`<div style=${{ padding: '22px', borderRadius: '24px', background: k === 0 ? A.red.bg : 'var(--card-strong)', color: k === 0 ? '#FFFFFF' : 'var(--ink)', boxShadow: k === 0 ? 'none' : 'inset 0 0 0 1px var(--line)' }}>
+        <div style=${{ fontSize: 'clamp(30px,3.4vw,42px)', fontWeight: 800, letterSpacing: '-.03em' }}>${x.n}</div>
+        <div style=${{ fontSize: '14px', fontWeight: 600, opacity: .8, marginTop: '4px' }}>${x.l}</div></div>`)}
+    </div>
+  </div>
+</section>`;
+
+/* Setas laterais para qualquer trilho horizontal */
+const useRail = (deps = []) => {
+  const ref = useRef(null);
+  const [edge, setEdge] = useState({ l: false, r: true });
+  const sync = () => { const r = ref.current; if (!r) return; setEdge({ l: r.scrollLeft > 8, r: r.scrollLeft + r.clientWidth < r.scrollWidth - 8 }); };
+  useEffect(() => { const r = ref.current; r.scrollTo({ left: 0, behavior: 'instant' }); sync(); const ro = new ResizeObserver(sync); ro.observe(r); return () => ro.disconnect(); }, deps);
+  const by = (d) => { const r = ref.current; const card = r.firstElementChild; const step = card ? card.getBoundingClientRect().width + 18 : r.clientWidth; r.scrollBy({ left: d * step * Math.max(1, Math.floor(r.clientWidth / step)), behavior: 'smooth' }); };
+  const arrows = html`<button class="icon-btn press shelf-arrow" aria-label="Anteriores" disabled=${!edge.l} onClick=${() => by(-1)}>${I('left')}</button>
+    <button class="icon-btn press shelf-arrow" aria-label="Próximos" disabled=${!edge.r} onClick=${() => by(1)}>${I('right')}</button>`;
+  return { ref, sync, arrows };
+};
+
+/* Depoimentos de alunos */
+const initials = (n) => n.replace(/[\[\]]/g, '').split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'GT';
+const Testimonials = () => {
+  const rail = useRail([]);
+  const list = S.testimonials || [];
+  if (!list.length) return null;
+  return html`<section class="wrap sec reveal">
+    <div class="sec-h">
+      <div><h2>Quem estudou com a gente</h2><p>Depoimentos de alunos das nossas marcas</p></div>
+      <div style=${{ display: 'flex', gap: '8px' }}>${rail.arrows}</div>
+    </div>
+    <div class="rail shelf testi" ref=${rail.ref} onScroll=${rail.sync}>
+      ${list.map((d) => {
+        const c = courseById(d.course); const t = c ? toneOf(c) : A.dark;
+        return html`<figure class="card" style=${{ margin: 0, display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px', borderRadius: '26px', background: 'var(--card-strong)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>
+          <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <svg aria-hidden="true" width="34" height="26" viewBox="0 0 34 26"><path d="M0 26V15C0 6 5 1 13 0l1 5c-4 1-6 4-6 8h6v13zm19 0V15c0-9 5-14 13-15l1 5c-4 1-6 4-6 8h6v13z" fill="#F51627"/></svg>
+            <span style=${{ color: '#F5B700', letterSpacing: '2px', fontSize: '15px' }} aria-label="5 estrelas">★★★★★</span>
+          </div>
+          <blockquote style=${{ margin: 0, fontSize: '16.5px', lineHeight: 1.55, fontWeight: 600 }}>${d.text}</blockquote>
+          <figcaption style=${{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: '12px' }}>
+            ${d.photo ? html`<img src=${d.photo} alt="" style=${{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover' }} />`
+              : html`<span style=${{ display: 'grid', placeItems: 'center', width: '48px', height: '48px', borderRadius: '50%', background: t.bg, color: t.fg, fontWeight: 800, fontSize: '15px', flex: 'none' }}>${initials(d.name)}</span>`}
+            <span style=${{ flex: 1, minWidth: 0 }}><span style=${{ display: 'block', fontWeight: 800, fontSize: '15px' }}>${d.name}</span>
+              <span style=${{ display: 'block', fontSize: '13px', color: 'var(--muted)', fontWeight: 600 }}>${d.role}</span></span>
+          </figcaption>
+          <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            ${c && html`<a href=${'#/curso/' + c.id} class="tag" style=${{ background: t.bg, color: t.fg, height: '30px' }}>${c.name}</a>`}
+            ${d.video && html`<button class="tag press" style=${{ border: 0, height: '30px', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)', color: 'var(--ink)' }} onClick=${() => go(d.video)}>${I('play', 12)} Ver vídeo</button>`}
+          </div>
+        </figure>`;
+      })}
+    </div>
+  </section>`;
+};
+
+const qs = () => new URLSearchParams((location.hash.split('?')[1]) || '');
+const Cursos = () => {
+  useStore();
+  const q0 = qs();
+  const [brand, setBrand] = useState(q0.get('marca') || 'all');
+  const [kind, setKind] = useState(q0.get('tipo') || 'all');
+  const [text, setText] = useState('');
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const list = courses().filter((c) => (brand === 'all' || c.brand === brand) && (kind === 'all' || c.kind === kind) && (!text || norm(c.name + ' ' + c.tagline + ' ' + c.wordmark).includes(norm(text))));
+  return html`<div class="view wrap" style=${{ paddingTop: '34px' }}>
+    <h1 style=${{ fontSize: 'clamp(34px,5vw,56px)', fontWeight: 800 }}>Cursos</h1>
+    <p style=${{ color: 'var(--muted)', fontSize: '17px', marginTop: '10px' }}>Todos os cursos das quatro marcas do Grupo Talks.</p>
+    <div style=${{ position: 'relative', marginTop: '24px', maxWidth: '520px' }}>
+      <span style=${{ position: 'absolute', left: '14px', top: '13px', color: 'var(--muted)' }}>${I('search')}</span>
+      <input class="field" style=${{ paddingLeft: '44px', minHeight: '48px', borderRadius: '999px' }} placeholder="Buscar curso, prova ou tema" value=${text} onInput=${(e) => setText(e.target.value)} aria-label="Buscar curso" />
+    </div>
+    <div class="rail" style=${{ gap: '8px', paddingBottom: '6px', marginTop: '16px' }} role="group" aria-label="Filtrar por marca">
+      <button class="chip press" aria-pressed=${brand === 'all'} onClick=${() => setBrand('all')}>Todas as marcas</button>
+      ${S.brands.map((b) => html`<button class="chip press" aria-pressed=${brand === b.id} onClick=${() => setBrand(b.id)}><span class="bdot" style=${{ background: b.color }}></span>${b.name}</button>`)}
+    </div>
+    <div class="rail" style=${{ gap: '8px', paddingBottom: '20px' }} role="group" aria-label="Filtrar por tipo">
+      <button class="chip press" aria-pressed=${kind === 'all'} onClick=${() => setKind('all')}>Todos os formatos</button>
+      ${Object.entries(KINDS).map(([k, l]) => html`<button class="chip press" aria-pressed=${kind === k} onClick=${() => setKind(k)}>${l}</button>`)}
+    </div>
+    <p style=${{ fontSize: '14px', fontWeight: 700, color: 'var(--muted)', marginBottom: '14px' }}>${list.length} ${list.length === 1 ? 'curso' : 'cursos'}</p>
+    ${list.length ? html`<div class="grid">${list.map((c) => html`<${CourseCard} c=${c} key=${c.id} />`)}</div>`
+      : html`<div class="panel" style=${{ padding: '40px', textAlign: 'center' }}><p style=${{ fontWeight: 700 }}>Nenhum curso com esses filtros.</p><a href="#/quiz" class="btn btn-red press" style=${{ marginTop: '16px' }}>Fazer o quiz e descobrir</a></div>`}
+  </div>`;
+};
+
+const Marca = ({ id }) => {
+  useStore(); useReveal([id]);
+  const b = brandOf(id), t = A[b.tone];
+  const cs = courses().filter((c) => c.brand === id);
+  const ls = S.lives.filter((l) => l.brand === id && new Date(l.date) > Date.now());
+  const ps = S.posts.filter((p) => p.brand === id);
+  return html`<div class="view">
+    <section class="wrap" style=${{ paddingTop: '22px' }}>
+      <div style=${{ borderRadius: '32px', padding: 'clamp(28px,5vw,64px)', background: t.bg, color: t.fg, position: 'relative', overflow: 'hidden' }}>
+        <${BrandMark} id=${id} light=${t.fg === '#FFFFFF'} size=${18} />
+        <h1 style=${{ fontSize: 'clamp(40px,7vw,88px)', fontWeight: 800, letterSpacing: '-.045em', marginTop: '18px' }}>${b.name}</h1>
+        <p style=${{ maxWidth: '640px', fontSize: 'clamp(16px,1.6vw,19px)', lineHeight: 1.55, marginTop: '14px', opacity: .9 }}>${b.pitch}</p>
+        <div style=${{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '26px' }}>
+          <a href=${'#/cursos?marca=' + id} class="btn press" style=${{ background: t.fg, color: t.fg === '#FFFFFF' ? '#333333' : '#FFFFFF' }}>Ver cursos ${I('arrow', 18)}</a>
+          <a href=${S.instagram[id]} target="_blank" rel="noopener" class="btn press" style=${{ background: 'transparent', color: 'inherit', boxShadow: 'inset 0 0 0 1.5px currentColor' }}>${I('ig', 18)} Instagram</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sec reveal" style=${{ paddingTop: '40px' }}>
+      <${SecHead} title="Cursos" sub=${cs.length ? cs.length + (cs.length === 1 ? ' curso de ' : ' cursos de ') + b.area : b.area} />
+      ${cs.length ? html`<div class="grid">${cs.map((c) => html`<${CourseCard} c=${c} key=${c.id} />`)}</div>`
+        : html`<div class="panel" style=${{ padding: '32px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+            <div><div style=${{ fontWeight: 800, fontSize: '20px' }}>Novos cursos em breve</div><p style=${{ color: 'var(--muted)', marginTop: '6px' }}>Quer ser avisado quando abrirem as inscrições da ${b.name}?</p></div>
+            <a class="btn btn-red press" href=${wa('Olá! Quero ser avisado dos próximos cursos da ' + b.name + '.')} target="_blank" rel="noopener">${I('wa', 18)} Quero ser avisado</a></div>`}
+    </section>
+    ${ls.length > 0 && html`<section class="wrap sec reveal"><${SecHead} title="Próximas lives" href="#/lives" /><div class="grid">${ls.map((l) => html`<${LiveCard} l=${l} key=${l.id} />`)}</div></section>`}
+    ${ps.length > 0 && html`<section class="wrap sec reveal"><${SecHead} title="No blog" href="#/blog" /><div class="grid">${ps.map((p) => html`<${PostCard} p=${p} key=${p.slug} />`)}</div></section>`}
+  </div>`;
+};
+
+const Curso = ({ id }) => {
+  useStore(); useReveal([id]);
+  const c = courseById(id);
+  if (!c) return html`<${NotFound} />`;
+  const b = brandOf(c.brand);
+  const ct = toneOf(c);
+  const promo = S.promos.find((p) => p.course === id);
+  const related = courses().filter((x) => x.brand === c.brand && x.id !== id).slice(0, 3);
+  const asBanner = { id: c.id, brand: c.brand, tone: c.tone || b.tone, eyebrow: c.badge || KINDS[c.kind], title: c.name, subtitle: c.tagline, cta: c.cta, link: c.link, cta2: c.link === 'whatsapp' ? '' : 'Tirar dúvidas', link2: 'whatsapp', image: c.image, imageMobile: c.imageMobile || '', focus: c.focus || '50% 50%', side: 'left', shade: 72 };
+  return html`<div class="view">
+    <section class="wrap" style=${{ paddingTop: '22px' }}>
+      <nav aria-label="Você está em" style=${{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '13.5px', fontWeight: 700, color: 'var(--muted)', margin: '6px 0 14px', flexWrap: 'wrap' }}>
+        <a href="#/">Início</a>${I('right', 14)}<a href=${'#/marca/' + c.brand}>${b.name}</a>${I('right', 14)}<span style=${{ color: 'var(--ink)' }}>${c.name}</span>
+      </nav>
+      <${Banner} b=${asBanner} eager=${true} />
+    </section>
+    <section class="wrap sec" style=${{ paddingTop: '34px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: '24px', alignItems: 'start' }}>
+      <div style=${{ display: 'grid', gap: '24px' }}>
+        <div class="panel reveal" style=${{ padding: '28px' }}>
+          <h2 style=${{ fontSize: '26px', fontWeight: 800 }}>Sobre o curso</h2>
+          <p style=${{ marginTop: '12px', fontSize: '17px', lineHeight: 1.65, color: 'var(--soft)' }}>${c.desc}</p>
+        </div>
+        <div class="panel reveal" style=${{ padding: '28px' }}>
+          <h2 style=${{ fontSize: '22px', fontWeight: 800 }}>O que está incluído</h2>
+          <ul style=${{ listStyle: 'none', padding: 0, margin: '16px 0 0', display: 'grid', gap: '12px' }}>
+            ${c.includes.map((x) => html`<li style=${{ display: 'flex', gap: '12px', alignItems: 'flex-start', fontSize: '16px', fontWeight: 600 }}><span style=${{ display: 'grid', placeItems: 'center', width: '26px', height: '26px', borderRadius: '9px', background: ct.c, color: ct.fg, flex: 'none' }}>${I('check', 16, 2.6)}</span>${x}</li>`)}
+          </ul>
+        </div>
+        <div class="panel reveal" style=${{ padding: '28px' }}>
+          <h2 style=${{ fontSize: '22px', fontWeight: 800 }}>Para quem é</h2>
+          <div style=${{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '16px' }}>${c.forWho.map((x) => html`<span class="chip" style=${{ minHeight: '38px' }}>${x}</span>`)}</div>
+        </div>
+      </div>
+      <aside class="glass reveal" style=${{ position: 'sticky', top: '96px', padding: '26px', borderRadius: '28px', background: 'var(--card)' }}>
+        <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}><${BrandMark} id=${c.brand} /><span class="tag" style=${{ background: ct.bg, color: ct.fg }}>${c.format}</span></div>
+        <div style=${{ marginTop: '20px', fontSize: '14px', fontWeight: 700, color: 'var(--muted)' }}>${c.installments ? 'Em até' : 'Investimento'}</div>
+        <div style=${{ fontSize: '34px', fontWeight: 800, letterSpacing: '-.03em', marginTop: '2px' }}>${c.installments || c.price}</div>
+        ${c.installments && html`<div style=${{ fontSize: '14.5px', color: 'var(--muted)', fontWeight: 600, marginTop: '4px' }}>ou ${c.price} à vista</div>`}
+        ${promo && html`<div style=${{ marginTop: '18px', padding: '14px', borderRadius: '18px', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>
+          <div style=${{ fontSize: '13px', fontWeight: 800, color: '#F51627', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>${I('tag', 15)} ${promo.label}${promo.ends ? ' · termina em' : ''}</div><${Countdown} ends=${promo.ends} /></div>`}
+        ${buyOpts(c).map((o, k) => html`<button class=${'btn press ' + (k === 0 ? 'btn-red' : 'btn-line')} style=${{ width: '100%', marginTop: k === 0 ? '20px' : '10px' }} onClick=${() => go(o.link, c.name)}>${o.link === 'whatsapp' ? I('wa', 18) : null}${o.label} ${o.link === 'whatsapp' ? null : I('arrow', 18)}</button>`)}
+        ${c.link !== 'whatsapp' && html`<a class="btn btn-ghost press" style=${{ width: '100%', marginTop: '10px' }} href=${wa(`Olá! Vim pelo site e quero saber mais sobre: ${c.name}.`)} target="_blank" rel="noopener">${I('wa', 18)} Tirar dúvidas com a central</a>`}
+        <p style=${{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '14px', lineHeight: 1.5, textAlign: 'center' }}>Acesso pelo Portal do Aluno, no computador e no celular.</p>
+      </aside>
+    </section>
+    ${related.length > 0 && html`<section class="wrap sec reveal"><${SecHead} title=${'Mais da ' + b.name} href=${'#/marca/' + c.brand} /><div class="grid">${related.map((x) => html`<${CourseCard} c=${x} key=${x.id} />`)}</div></section>`}
+  </div>`;
+};
+
+const Promocoes = () => html`<div class="view wrap" style=${{ paddingTop: '34px' }}>
+  <span class="tag" style=${{ background: '#F51627', color: '#FFFFFF' }}>${I('tag', 14)} Por tempo limitado</span>
+  <h1 style=${{ fontSize: 'clamp(34px,5vw,56px)', fontWeight: 800, marginTop: '14px' }}>Condições especiais</h1>
+  <p style=${{ color: 'var(--muted)', fontSize: '17px', marginTop: '10px', maxWidth: '640px' }}>Fique de olho nos lotes: estas condições valem por tempo limitado. O contador mostra quanto tempo falta.</p>
+  <div class="grid" style=${{ marginTop: '28px', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,360px),1fr))' }}>${S.promos.map((p) => html`<${PromoCard} p=${p} big=${true} key=${p.id} />`)}</div>
+</div>`;
+
+const Lives = () => {
+  const [brand, setBrand] = useState('all');
+  const now = Date.now();
+  const f = (l) => brand === 'all' || l.brand === brand;
+  const up = S.lives.filter((l) => new Date(l.date) > now - 2 * 36e5 && f(l)).sort((a, b) => new Date(a.date) - new Date(b.date));
+  const rec = S.lives.filter((l) => new Date(l.date) <= now - 2 * 36e5 && f(l)).sort((a, b) => new Date(b.date) - new Date(a.date));
+  const next = up[0];
+  return html`<div class="view wrap" style=${{ paddingTop: '34px' }}>
+    <span class="tag" style=${{ background: '#F51627', color: '#FFFFFF' }}><span class="livedot" style=${{ background: '#FFFFFF' }}></span> Gratuitas e ao vivo</span>
+    <h1 style=${{ fontSize: 'clamp(34px,5vw,56px)', fontWeight: 800, marginTop: '14px' }}>Lives abertas</h1>
+    <p style=${{ color: 'var(--muted)', fontSize: '17px', marginTop: '10px', maxWidth: '640px' }}>Aulas abertas com os professores das nossas marcas. Salve na agenda e a gente te espera.</p>
+    <div class="rail" style=${{ gap: '8px', padding: '20px 20px 20px' }}>
+      <button class="chip press" aria-pressed=${brand === 'all'} onClick=${() => setBrand('all')}>Todas</button>
+      ${S.brands.map((b) => html`<button class="chip press" aria-pressed=${brand === b.id} onClick=${() => setBrand(b.id)}><span class="bdot" style=${{ background: b.color }}></span>${b.name}</button>`)}
+    </div>
+    ${next && html`<div class="card" style=${{ display: 'flex', flexWrap: 'wrap', borderRadius: '30px', overflow: 'hidden', background: A.dark.bg, color: '#FFFFFF', marginBottom: '22px' }}>
+      <div style=${{ flex: '1 1 360px', minHeight: '240px', position: 'relative' }}><img src=${next.image} alt="" style=${{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} /></div>
+      <div style=${{ flex: '1 1 360px', padding: 'clamp(24px,3.4vw,40px)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <span style=${{ fontSize: '13px', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', color: '#F5EE16' }}>Próxima live</span>
+        <h2 style=${{ fontSize: 'clamp(26px,3vw,36px)', fontWeight: 800 }}>${next.title}</h2>
+        <div style=${{ fontWeight: 600, opacity: .86 }}>${SEM[new Date(next.date).getDay()]}, ${fmtDate(next.date)} · ${fmtTime(next.date)} · ${next.host}</div>
+        <${Countdown} ends=${next.date} dark=${true} />
+        <div style=${{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '6px' }}>
+          <a class="btn btn-red press" href=${gcal(next)} target="_blank" rel="noopener">${I('cal', 18)} Salvar na agenda</a>
+          <a class="btn btn-glass press" href=${wa('Olá! Quero receber o link da live: ' + next.title)} target="_blank" rel="noopener">${I('wa', 18)} Receber o link no WhatsApp</a>
+        </div>
+      </div>
+    </div>`}
+    ${up.length > 1 && html`<h2 style=${{ fontSize: '26px', fontWeight: 800, margin: '30px 0 16px' }}>Próximas</h2>
+      <div class="grid">${up.slice(1).map((l) => html`<${LiveCard} l=${l} key=${l.id} />`)}</div>`}
+    ${!up.length && html`<div class="panel" style=${{ padding: '22px 26px', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+      <span style=${{ display: 'grid', placeItems: 'center', width: '44px', height: '44px', borderRadius: '14px', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>${I('cal', 20)}</span>
+      <div style=${{ flex: '1 1 260px' }}><div style=${{ fontWeight: 800, fontSize: '17px' }}>Nenhuma live marcada agora</div><div style=${{ color: 'var(--muted)', fontSize: '14.5px', marginTop: '2px' }}>Quer saber quando a próxima for anunciada?</div></div>
+      <a class="btn btn-sm btn-red press" href=${wa('Olá! Quero ser avisado das próximas lives do Grupo Talks.')} target="_blank" rel="noopener">${I('wa', 16)} Quero ser avisado</a></div>`}
+    <h2 style=${{ fontSize: '26px', fontWeight: 800, margin: '44px 0 16px' }}>${up.length ? 'Lives anteriores' : 'Confira as lives anteriores'}</h2>
+    ${rec.length ? html`<div class="grid">${rec.map((l) => html`<${LiveCard} l=${l} past=${true} key=${l.id} />`)}</div>` : html`<p style=${{ color: 'var(--muted)' }}>Ainda não há gravações desta marca.</p>`}
+  </div>`;
+};
+
+const Blog = () => {
+  useReveal([]);
+  const [cat, setCat] = useState('all');
+  const posts = [...S.posts].sort((a, b) => b.date.localeCompare(a.date));
+  const list = posts.filter((p) => cat === 'all' || p.category === cat);
+  const feat = cat === 'all' ? (posts.find((p) => p.featured) || posts[0]) : null;
+  return html`<div class="view wrap" style=${{ paddingTop: '34px' }}>
+    <h1 style=${{ fontSize: 'clamp(34px,5vw,56px)', fontWeight: 800 }}>Blog</h1>
+    <p style=${{ color: 'var(--muted)', fontSize: '17px', marginTop: '10px' }}>Matérias para a prova, para o plantão e para a carreira.</p>
+    <div class="rail" style=${{ gap: '8px', padding: '20px 20px 22px' }}>
+      <button class="chip press" aria-pressed=${cat === 'all'} onClick=${() => setCat('all')}>Todas</button>
+      ${S.categories.map((c) => html`<button class="chip press" aria-pressed=${cat === c} onClick=${() => setCat(c)}>${c}</button>`)}
+    </div>
+    ${feat && html`<div style=${{ marginBottom: '18px' }}><${PostCard} p=${feat} wide=${true} /></div>`}
+    <div class="grid">${list.filter((p) => p !== feat).map((p) => html`<${PostCard} p=${p} key=${p.slug} />`)}</div>
+  </div>`;
+};
+
+const Post = ({ slug }) => {
+  useReveal([slug]);
+  const p = S.posts.find((x) => x.slug === slug);
+  if (!p) return html`<${NotFound} />`;
+  const b = brandOf(p.brand);
+  const cta = courses().find((c) => c.brand === p.brand && c.kind === 'prep') || courseById('teme-2027');
+  const more = S.posts.filter((x) => x.slug !== slug).slice(0, 3);
+  const [share, setShare] = useState(false);
+  return html`<article class="view">
+    <div class="wrap" style=${{ maxWidth: '820px', paddingTop: '34px' }}>
+      <a href="#/blog" class="more" style=${{ color: 'var(--muted)', fontSize: '14px' }}>${I('left', 16)} Blog</a>
+      <div style=${{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', marginTop: '22px', fontSize: '13.5px', fontWeight: 800, color: 'var(--muted)' }}>
+        <span class="tag" style=${{ background: b.color, color: A[b.tone].fg }}>${p.category}</span><${BrandMark} id=${p.brand} />
+      </div>
+      <h1 style=${{ fontSize: 'clamp(32px,5vw,52px)', fontWeight: 800, marginTop: '16px', letterSpacing: '-.035em', textWrap: 'balance' }}>${p.title}</h1>
+      <p style=${{ fontSize: '19px', lineHeight: 1.55, color: 'var(--muted)', marginTop: '16px' }}>${p.excerpt}</p>
+      <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginTop: '22px', paddingBottom: '22px', borderBottom: '1px solid var(--line)' }}>
+        <div style=${{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: 700 }}>
+          <span style=${{ display: 'grid', placeItems: 'center', width: '40px', height: '40px', borderRadius: '50%', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>${I('user', 18)}</span>
+          <span>${p.author}<span style=${{ display: 'block', color: 'var(--muted)', fontWeight: 600, fontSize: '13px' }}>${fmtDate(p.date)} · ${p.read} min de leitura</span></span>
+        </div>
+        <button class="btn btn-sm btn-ghost press" onClick=${() => { navigator.clipboard?.writeText(location.href); setShare(true); setTimeout(() => setShare(false), 1800); }}>${share ? 'Link copiado!' : 'Copiar link'}</button>
+      </div>
+    </div>
+    <div class="wrap" style=${{ maxWidth: '1040px', marginTop: '28px' }}><img src=${p.image} alt="" style=${{ width: '100%', aspectRatio: '16/8', objectFit: 'cover', borderRadius: '28px', display: 'block' }} /></div>
+    <div class="wrap post-body" style=${{ maxWidth: '760px', marginTop: '36px' }}>
+      ${p.body.map(([t, x]) => t === 'h' ? html`<h2>${x}</h2>` : t === 'q' ? html`<blockquote>${x}</blockquote>` : html`<p>${x}</p>`)}
+    </div>
+    <div class="wrap" style=${{ maxWidth: '760px', marginTop: '20px' }}>
+      <a href=${'#/curso/' + cta.id} class="card" style=${{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap', padding: '22px', borderRadius: '26px', background: toneOf(cta).bg, color: toneOf(cta).fg }}>
+        <div style=${{ fontSize: '44px', fontWeight: 800, letterSpacing: '-.05em', lineHeight: 1 }}>${cta.wordmark}</div>
+        <div style=${{ flex: '1 1 220px' }}><div style=${{ fontWeight: 800, fontSize: '18px' }}>${cta.name}</div><div style=${{ fontSize: '14.5px', opacity: .86, marginTop: '4px' }}>${cta.tagline}</div></div>
+        <span class="btn btn-sm" style=${{ background: toneOf(cta).fg, color: toneOf(cta).fg === '#FFFFFF' ? '#333333' : '#FFFFFF' }}>Conhecer ${I('arrow', 16)}</span>
+      </a>
+    </div>
+    <section class="wrap sec reveal"><${SecHead} title="Leia também" href="#/blog" /><div class="grid">${more.map((x) => html`<${PostCard} p=${x} key=${x.slug} />`)}</div></section>
+  </article>`;
+};
+
+/* ===== Quiz ===== */
+const Quiz = () => {
+  useStore();
+  const Q = S.quiz;
+  const [step, setStep] = useState(0);
+  const [ans, setAns] = useState([]);
+  const [anim, setAnim] = useState(0);
+  const pick = (k) => { const a = [...ans]; a[step] = k; setAns(a); setTimeout(() => { setStep((s) => s + 1); setAnim((x) => x + 1); }, 260); };
+  const back = () => { setStep((s) => Math.max(0, s - 1)); setAnim((x) => x + 1); };
+  const reset = () => { setStep(0); setAns([]); setAnim((x) => x + 1); };
+  useEffect(() => {
+    const f = (e) => { if (step >= Q.length) return; const k = 'abcd'.indexOf(e.key.toLowerCase()); if (k >= 0 && k < Q[step].opts.length) pick(k); };
+    addEventListener('keydown', f); return () => removeEventListener('keydown', f);
+  }, [step, ans]);
+  const done = step >= Q.length;
+  const pct = Math.round((Math.min(step, Q.length) / Q.length) * 100);
+
+  if (done) {
+    const sc = {};
+    ans.forEach((k, i) => Object.entries(Q[i].opts[k].score).forEach(([id, v]) => { sc[id] = (sc[id] || 0) + v; }));
+    const ranked = Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([id]) => courseById(id)).filter((c) => c && c.quiz !== false);
+    const top = ranked[0], alt = ranked.slice(1, 3);
+    const max = sc[top.id];
+    const tb = brandOf(top.brand), t = toneOf(top);
+    const resumo = ans.map((k, i) => Q[i].opts[k].t).join(' · ');
+    return html`<div class="view wrap" style=${{ paddingTop: '34px', maxWidth: '980px' }} key=${'r' + anim}>
+      <span class="tag" style=${{ background: '#F5EE16', color: '#333333' }}>${I('spark', 14)} Seu resultado</span>
+      <h1 style=${{ fontSize: 'clamp(32px,4.6vw,50px)', fontWeight: 800, marginTop: '14px' }}>O curso com a sua cara é…</h1>
+      <div class="rise" style=${{ marginTop: '24px', borderRadius: '32px', overflow: 'hidden', background: t.bg, color: t.fg, display: 'flex', flexWrap: 'wrap' }}>
+        <div style=${{ flex: '1 1 320px', minHeight: '260px', position: 'relative' }}><img src=${top.image} alt="" style=${{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: top.focus }} /></div>
+        <div style=${{ flex: '1 1 360px', padding: 'clamp(24px,3.4vw,40px)' }}>
+          <div style=${{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}><${BrandMark} id=${top.brand} light=${t.fg === '#FFFFFF'} /><span class="tag" style=${{ background: t.fg === '#FFFFFF' ? 'rgba(255,255,255,.2)' : 'rgba(51,51,51,.12)' }}>${I('check', 14, 3)} Combina mais</span></div>
+          <div style=${{ fontSize: 'clamp(48px,7vw,80px)', fontWeight: 800, letterSpacing: '-.05em', lineHeight: .95, marginTop: '18px' }}>${top.wordmark}</div>
+          <h2 style=${{ fontSize: '22px', fontWeight: 800, marginTop: '10px' }}>${top.name}</h2>
+          <p style=${{ fontSize: '16px', lineHeight: 1.55, opacity: .9, marginTop: '10px' }}>${top.desc}</p>
+          <div style=${{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '22px' }}>
+            <a href=${'#/curso/' + top.id} class="btn press" style=${{ background: t.fg, color: t.fg === '#FFFFFF' ? '#333333' : '#FFFFFF' }}>Conhecer o curso ${I('arrow', 18)}</a>
+            <a class="btn press" style=${{ background: 'transparent', color: 'inherit', boxShadow: 'inset 0 0 0 1.5px currentColor' }} target="_blank" rel="noopener"
+              href=${wa(`Olá! Fiz o quiz no site e o resultado foi ${top.name}. Minhas respostas: ${resumo}. Pode me ajudar?`)}>${I('wa', 18)} Falar com a central</a>
+          </div>
+        </div>
+      </div>
+      ${alt.length > 0 && html`<h3 style=${{ fontSize: '20px', fontWeight: 800, margin: '34px 0 14px' }}>Também combinam com você</h3>
+        <div class="grid">${alt.map((c) => html`<div style=${{ position: 'relative' }}><${CourseCard} c=${c} /><span class="tag" style=${{ position: 'absolute', left: '12px', top: '48px', background: '#F5EE16', color: '#333333', pointerEvents: 'none' }}>${Math.round((sc[c.id] / max) * 100)}% de afinidade</span></div>`)}</div>`}
+      <div style=${{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '28px' }}>
+        <button class="btn btn-ghost press" onClick=${reset}>${I('undo', 18)} Refazer o quiz</button>
+        <a href="#/cursos" class="btn btn-ghost press">Ver todos os cursos</a>
+      </div>
+    </div>`;
+  }
+  const q = Q[step];
+  return html`<div class="view wrap" style=${{ paddingTop: '34px', maxWidth: '760px' }}>
+    <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+      <span class="tag" style=${{ background: '#F5EE16', color: '#333333' }}>${I('spark', 14)} Qual curso é a sua cara?</span>
+      <span style=${{ fontSize: '14px', fontWeight: 800, color: 'var(--muted)' }}>${step + 1} de ${Q.length}</span>
+    </div>
+    <div style=${{ height: '8px', borderRadius: '4px', background: 'var(--line)', marginTop: '16px', overflow: 'hidden' }} role="progressbar" aria-valuenow=${pct} aria-valuemin="0" aria-valuemax="100">
+      <div style=${{ height: '100%', width: pct + '%', background: '#F51627', borderRadius: '4px', transition: 'width .5s cubic-bezier(.2,.8,.2,1)' }}></div>
+    </div>
+    <div class="rise" key=${'q' + anim}>
+      <h1 style=${{ fontSize: 'clamp(28px,4.2vw,44px)', fontWeight: 800, margin: '32px 0 22px', textWrap: 'balance' }}>${q.q}</h1>
+      <div role="radiogroup" aria-label=${q.q} style=${{ display: 'grid', gap: '10px' }}>
+        ${q.opts.map((o, k) => html`<button class="qopt press" role="radio" aria-checked=${ans[step] === k} onClick=${() => pick(k)}>
+          <span class="k">${'ABCD'[k]}</span>
+          <span><span style=${{ display: 'block', fontSize: '17px', fontWeight: 800 }}>${o.t}</span><span style=${{ display: 'block', fontSize: '14px', color: 'var(--muted)', fontWeight: 600, marginTop: '2px' }}>${o.s}</span></span>
+        </button>`)}
+      </div>
+    </div>
+    <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '22px', fontSize: '13px', color: 'var(--muted)', fontWeight: 600 }}>
+      ${step > 0 ? html`<button class="btn btn-sm btn-ghost press" onClick=${back}>${I('left', 16)} Voltar</button>` : html`<span></span>`}
+      <span class="hide-m">Dica: use as teclas A, B, C e D</span>
+    </div>
+  </div>`;
+};
+
+const Sobre = () => {
+  useReveal([]);
+  return html`<div class="view">
+    <section class="wrap" style=${{ paddingTop: '34px' }}>
+      <h1 style=${{ fontSize: 'clamp(36px,6vw,72px)', fontWeight: 800, letterSpacing: '-.045em', maxWidth: '900px', textWrap: 'balance' }}>${S.about.title}</h1>
+      <p style=${{ fontSize: '19px', lineHeight: 1.6, color: 'var(--muted)', marginTop: '20px', maxWidth: '760px' }}>${S.about.text}</p>
+    </section>
+    <section class="wrap sec reveal" style=${{ paddingTop: '40px' }}>
+      <div style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '12px' }}>
+        ${S.about.numbers.map((x) => html`<div class="panel" style=${{ padding: '26px' }}><div style=${{ fontSize: '44px', fontWeight: 800, letterSpacing: '-.03em' }}>${x.n}</div><div style=${{ color: 'var(--muted)', fontWeight: 600 }}>${x.l}</div></div>`)}
+      </div>
+    </section>
+    <section class="wrap sec reveal">
+      <${SecHead} title="Nossas marcas" sub="Uma marca para cada especialidade" />
+      <div class="grid" style=${{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
+        ${S.brands.map((b) => html`<a href=${'#/marca/' + b.id} class="card" style=${{ display: 'flex', flexDirection: 'column', gap: '14px', minHeight: '300px', padding: '26px', borderRadius: '30px', background: A[b.tone].bg, color: A[b.tone].fg }}>
+          <${BrandMark} id=${b.id} light=${A[b.tone].fg === '#FFFFFF'} size=${16} />
+          <div style=${{ fontSize: '34px', fontWeight: 800, letterSpacing: '-.04em', marginTop: 'auto' }}>${b.area}</div>${soonTag(b, true)}
+          <p style=${{ fontSize: '15px', lineHeight: 1.5, opacity: .9 }}>${b.pitch}</p></a>`)}
+      </div>
+    </section>
+    <${Testimonials} />
+    <section class="wrap sec reveal">
+      <div class="panel" style=${{ padding: 'clamp(26px,4vw,48px)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '20px' }}>
+        <div><h2 style=${{ fontSize: '30px', fontWeight: 800 }}>Fale com a gente</h2><p style=${{ color: 'var(--muted)', marginTop: '8px', fontSize: '16px' }}>Nossa central tira dúvidas sobre cursos, formas de pagamento e matrículas.</p></div>
+        <a class="btn btn-red press" href=${wa('Olá! Vim pelo site do Grupo Talks.')} target="_blank" rel="noopener">${I('wa', 18)} Chamar no WhatsApp</a>
+      </div>
+    </section>
+  </div>`;
+};
+
+/* =====================================================================
+   EDITOR — troca imagem e texto sem mexer em código
+   (no protótipo salva neste navegador; no site real, num painel com login)
+   ===================================================================== */
+const IMGS = ['teme-1.jpg', 'teme-2.jpg', 'teme-3.jpg', 'teme-4.jpg', 'teme-5.jpg', 'teme-6.jpg', 'atualiza.jpg', 'atualiza-m.jpg', 'atualiza-corredor.webp', 'ped-1-estetoscopio.webp', 'ped-2-exame.webp', 'ped-3-perfil.webp', 'professoras.jpg', 'pocus-2.jpg', 'clinic-professor.jpg', 'galeria-1.webp', 'galeria-2.webp', 'galeria-3.webp', 'galeria-5.webp', 'galeria-6.webp', 'galeria-8.webp', 'medico-certificado.jpg', 'foto-pratica-01.jpg', 'foto-pratica-02.jpg', 'foto-pratica-03.jpg', 'blog/sepse.jpg', 'blog/via-aerea.jpg', 'blog/trauma.jpg', 'blog/sca.jpg', 'blog/reanimacao.jpg', 'blog/insuficiencia-respiratoria.jpg', 'blog/emergencias-clinicas.jpg', 'blog/onco-hemato.jpg'].map((f) => 'img/' + f);
+
+const ImagePicker = ({ label, value, onChange, focus, onFocus, optional, hint }) => {
+  const [open, setOpen] = useState(false);
+  const file = useRef(null);
+  const up = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > 2.5e6) { toastFn('Imagem grande demais para o protótipo (máx. 2,5 MB). No site real não terá esse limite.'); return; }
+    const r = new FileReader(); r.onload = () => onChange(r.result); r.readAsDataURL(f);
+  };
+  const pt = (focus || '50% 50%').split(' ');
+  return html`<div>
+    <span class="lbl">${label}</span>
+    ${value ? html`<div class="focus-pick" title=${onFocus ? 'Clique no ponto da foto que nunca pode ser cortado' : ''}
+        onClick=${(e) => { if (!onFocus) return; const img = e.currentTarget.querySelector('img'); const r = img.getBoundingClientRect(); const x = Math.round(((e.clientX - r.left) / r.width) * 100), y = Math.round(((e.clientY - r.top) / r.height) * 100); if (x < 0 || x > 100 || y < 0 || y > 100) return; onFocus(`${x}% ${y}%`); }}>
+        <img src=${value} alt="" />
+        ${onFocus && html`<i style=${{ left: `calc(${pt[0]})`, top: `calc(${pt[1]})` }} ref=${(el) => { if (!el) return; const img = el.parentNode.querySelector('img'); const sync = () => { const pr = el.parentNode.getBoundingClientRect(), r = img.getBoundingClientRect(); el.style.left = (r.left - pr.left + (parseFloat(pt[0]) / 100) * r.width) + 'px'; el.style.top = (r.top - pr.top + (parseFloat(pt[1]) / 100) * r.height) + 'px'; }; img.complete ? sync() : (img.onload = sync); }}></i>`}
+      </div>` : html`<div style=${{ padding: '18px', borderRadius: '14px', border: '1.5px dashed var(--line)', color: 'var(--muted)', fontSize: '13.5px', fontWeight: 600, textAlign: 'center' }}>${optional ? 'Sem foto própria: o celular usa a foto do computador, cortada pelo ponto de foco.' : 'Nenhuma imagem'}</div>`}
+    ${hint && html`<p style=${{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px', lineHeight: 1.45 }}>${hint}</p>`}
+    <div style=${{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
+      <button class="btn btn-sm btn-ghost press" onClick=${() => setOpen(!open)}>${I('grid', 16)} Escolher da biblioteca</button>
+      <button class="btn btn-sm btn-ghost press" onClick=${() => file.current.click()}>${I('upload', 16)} Enviar foto</button>
+      ${optional && value && html`<button class="btn btn-sm btn-ghost press" onClick=${() => onChange('')}>${I('trash', 16)} Remover</button>`}
+      <input type="file" accept="image/*" ref=${file} hidden onChange=${up} />
+    </div>
+    ${open && html`<div class="drop" style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(84px,1fr))', gap: '6px', marginTop: '10px', maxHeight: '220px', overflow: 'auto', padding: '6px', borderRadius: '14px', background: 'var(--card2)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>
+      ${IMGS.map((s) => html`<button style=${{ padding: 0, border: 0, borderRadius: '10px', overflow: 'hidden', aspectRatio: '4/3', outline: s === value ? '3px solid #F51627' : 'none', background: '#333333' }} onClick=${() => { onChange(s); setOpen(false); }}><img src=${s} alt=${s} loading="lazy" style=${{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /></button>`)}
+    </div>`}
+  </div>`;
+};
+
+const DeskPreview = ({ children }) => {
+  const box = useRef(null);
+  const [sc, setSc] = useState(.5);
+  useEffect(() => { const ro = new ResizeObserver(([e]) => setSc(e.contentRect.width / 1200)); ro.observe(box.current); return () => ro.disconnect(); }, []);
+  return html`<div class="frame-desk" ref=${box} style=${{ height: 560 * sc + 'px' }}><div style=${{ transform: `scale(${sc})` }}>${children}</div></div>`;
+};
+
+const Editor = () => {
+  const st = useStore();
+  const [tab, setTab] = useState('banners');
+  const [sel, setSel] = useState(st.banners[0]?.id);
+  const [csel, setCsel] = useState(S.courses[0].id);
+  const [view, setView] = useState('both');
+  const b = st.banners.find((x) => x.id === sel) || st.banners[0];
+  const upd = (patch) => { const list = st.banners.map((x) => (x.id === b.id ? { ...x, ...patch } : x)); if (!save(KEY_B, list)) toastFn('O navegador ficou sem espaço. Use fotos menores.'); store.set({ banners: list }); };
+  const move = (d) => { const i = st.banners.indexOf(b), j = i + d; if (j < 0 || j >= st.banners.length) return; const l = [...st.banners]; [l[i], l[j]] = [l[j], l[i]]; save(KEY_B, l); store.set({ banners: l }); };
+  const add = () => { const n = { id: 'b-' + Date.now().toString(36), active: true, brand: 'grupo', tone: 'red', eyebrow: 'Novidade', title: 'Nome do produto', subtitle: 'Uma frase curta sobre o produto.', cta: 'Saiba mais', link: '#/cursos', cta2: '', link2: '', image: 'img/teme-2.jpg', imageMobile: '', focus: '50% 50%', side: 'left', shade: 65 }; const l = [...st.banners, n]; save(KEY_B, l); store.set({ banners: l }); setSel(n.id); };
+  const del = () => { if (!confirm(`Apagar o banner "${b.title}"?`)) return; const l = st.banners.filter((x) => x.id !== b.id); save(KEY_B, l); store.set({ banners: l }); setSel(l[0]?.id); };
+  const resetAll = () => { if (!confirm('Voltar todos os banners e cursos para o conteúdo original?')) return; localStorage.removeItem(KEY_B); localStorage.removeItem(KEY_C); store.set({ banners: S.banners, courseEdits: {} }); setSel(S.banners[0].id); toastFn('Conteúdo original restaurado.'); };
+  const exportJson = () => {
+    const data = { banners: st.banners, cursos: st.courseEdits };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'conteudo-site-grupo-talks.json'; a.click();
+  };
+  const c = courseById(csel);
+  const updC = (patch) => { const e = { ...st.courseEdits, [csel]: { ...(st.courseEdits[csel] || {}), ...patch } }; if (!save(KEY_C, e)) toastFn('O navegador ficou sem espaço. Use fotos menores.'); store.set({ courseEdits: e }); };
+  const F = (label, key, obj, set, opts = {}) => html`<label style=${{ display: 'block' }}><span class="lbl">${label}</span>
+    ${opts.area ? html`<textarea class="field" rows="3" value=${obj[key] || ''} onInput=${(e) => set({ [key]: e.target.value })}></textarea>`
+      : html`<input class="field" value=${obj[key] || ''} placeholder=${opts.ph || ''} onInput=${(e) => set({ [key]: e.target.value })} />`}
+    ${opts.hint && html`<span style=${{ display: 'block', fontSize: '12px', color: 'var(--muted)', marginTop: '5px' }}>${opts.hint}</span>`}</label>`;
+  const Sel = (label, key, obj, set, options) => html`<label style=${{ display: 'block' }}><span class="lbl">${label}</span>
+    <select class="field" value=${obj[key]} onChange=${(e) => set({ [key]: e.target.value })}>${options.map(([v, l]) => html`<option value=${v}>${l}</option>`)}</select></label>`;
+  const brandOpts = [['grupo', 'Grupo Talks'], ...S.brands.map((x) => [x.id, x.name])];
+
+  return html`<div class="view wrap" style=${{ paddingTop: '30px' }}>
+    <div style=${{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
+      <div>
+        <span class="tag" style=${{ background: '#F5EE16', color: '#333333' }}>${I('edit', 14)} Área da equipe</span>
+        <h1 style=${{ fontSize: 'clamp(30px,4vw,44px)', fontWeight: 800, marginTop: '12px' }}>Editar banners e cursos</h1>
+        <p style=${{ color: 'var(--muted)', marginTop: '8px', maxWidth: '700px', lineHeight: 1.5 }}>A foto entra sem texto. O nome do produto, o selo, a frase e os botões são escritos aqui e se ajustam sozinhos ao computador e ao celular. Veja ao lado como fica nos dois.</p>
+      </div>
+      <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <button class="btn btn-sm btn-ghost press" onClick=${resetAll}>${I('undo', 16)} Restaurar original</button>
+        <button class="btn btn-sm btn-ghost press" onClick=${exportJson}>${I('dl', 16)} Exportar</button>
+        <a class="btn btn-sm btn-red press" href="#/">${I('eye', 16)} Ver no site</a>
+      </div>
+    </div>
+    <div style=${{ display: 'flex', gap: '8px', margin: '22px 0' }}>
+      <button class="chip press" aria-pressed=${tab === 'banners'} onClick=${() => setTab('banners')}>Banners da página inicial</button>
+      <button class="chip press" aria-pressed=${tab === 'cursos'} onClick=${() => setTab('cursos')}>Cursos</button>
+    </div>
+
+    ${tab === 'banners' && b && html`<div class="ed">
+      <div class="panel ed-list" style=${{ padding: '10px' }}>
+        ${st.banners.map((x, k) => html`<button aria-current=${x.id === b.id} onClick=${() => setSel(x.id)}>
+          <img src=${x.image} alt="" style=${{ opacity: x.active ? 1 : .35 }} />
+          <span style=${{ flex: 1, minWidth: 0 }}><span style=${{ display: 'block', fontWeight: 800, fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>${x.title}</span><span style=${{ display: 'block', fontSize: '12px', opacity: .7, fontWeight: 600 }}>${k + 1}º · ${x.active ? 'No ar' : 'Oculto'}</span></span>
+        </button>`)}
+        <button onClick=${add} style=${{ justifyContent: 'center', fontWeight: 800, marginTop: '6px', boxShadow: 'inset 0 0 0 1.5px var(--line)', minHeight: '46px' }}>${I('plus', 18)} Novo banner</button>
+      </div>
+      <div style=${{ display: 'grid', gap: '20px' }}>
+        <div class="panel" style=${{ padding: '16px' }}>
+          <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '12px' }}>
+            <span style=${{ fontWeight: 800 }}>Pré-visualização</span>
+            <div style=${{ display: 'flex', gap: '6px' }}>
+              <button class="chip press" style=${{ minHeight: '34px' }} aria-pressed=${view === 'both'} onClick=${() => setView('both')}>Os dois</button>
+              <button class="chip press" style=${{ minHeight: '34px' }} aria-pressed=${view === 'desk'} onClick=${() => setView('desk')}>${I('desk', 16)} Computador</button>
+              <button class="chip press" style=${{ minHeight: '34px' }} aria-pressed=${view === 'phone'} onClick=${() => setView('phone')}>${I('phone', 16)} Celular</button>
+            </div>
+          </div>
+          <div style=${{ display: 'grid', gridTemplateColumns: view === 'both' ? 'minmax(0,1fr) 300px' : '1fr', gap: '16px', alignItems: 'start' }} class="ed-prev">
+            ${view !== 'phone' && html`<${DeskPreview}><${Banner} b=${b} mode="desktop" /><//>`}
+            ${view !== 'desk' && html`<div class="phone" style=${{ width: view === 'both' ? '300px' : '360px' }}><div class=${'phone-scr ' + (document.body.classList.contains('dark') ? 'theme-dark' : 'theme-light')}><div style=${{ padding: '10px' }}><${Banner} b=${b} mode="mobile" /></div></div></div>`}
+          </div>
+        </div>
+        <div class="panel" style=${{ padding: '22px', display: 'grid', gap: '16px' }}>
+          <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button class="btn btn-sm press" style=${{ background: b.active ? '#92FF29' : 'var(--chip)', color: '#333333', boxShadow: 'inset 0 0 0 1px var(--line)' }} onClick=${() => upd({ active: !b.active })}>${I(b.active ? 'eye' : 'eyeoff', 16)} ${b.active ? 'No ar' : 'Oculto'}</button>
+            <button class="btn btn-sm btn-ghost press" onClick=${() => move(-1)} aria-label="Subir">${I('up', 16)} Subir</button>
+            <button class="btn btn-sm btn-ghost press" onClick=${() => move(1)} aria-label="Descer">${I('down', 16)} Descer</button>
+            <button class="btn btn-sm btn-ghost press" style=${{ marginLeft: 'auto', color: '#F51627' }} onClick=${del}>${I('trash', 16)} Apagar</button>
+          </div>
+          <h3 style=${{ fontSize: '17px', fontWeight: 800, marginTop: '4px' }}>Texto do banner</h3>
+          <div class="two">${F('Selo', 'eyebrow', b, upd, { ph: 'Ex.: Inscrições abertas' })}${Sel('Marca', 'brand', b, upd, brandOpts)}</div>
+          ${F('Nome do produto', 'title', b, upd)}
+          ${F('Frase de apoio', 'subtitle', b, upd, { area: true })}
+          <div class="two">${F('Botão principal', 'cta', b, upd)}${F('Link do botão', 'link', b, upd, { hint: 'Página do site (#/curso/tep), link externo ou whatsapp' })}</div>
+          <div class="two">${F('Segundo botão (opcional)', 'cta2', b, upd)}${F('Link do segundo botão', 'link2', b, upd)}</div>
+          <h3 style=${{ fontSize: '17px', fontWeight: 800, marginTop: '6px' }}>Imagens (sem texto)</h3>
+          <div class="two">
+            <${ImagePicker} label="Foto para computador" value=${b.image} onChange=${(v) => upd({ image: v })} focus=${b.focus} onFocus=${(v) => upd({ focus: v })} hint="Clique na foto para marcar o ponto que nunca pode ser cortado (rosto, equipamento)." />
+            <${ImagePicker} label="Foto para celular (opcional)" value=${b.imageMobile} onChange=${(v) => upd({ imageMobile: v })} optional=${true} hint="Use uma versão vertical ou mais fechada, se tiver." />
+          </div>
+          <h3 style=${{ fontSize: '17px', fontWeight: 800, marginTop: '6px' }}>Aparência</h3>
+          <div class="two">
+            ${Sel('Cor do fundo do texto no celular', 'tone', b, upd, TONES)}
+
+          </div>
+          <label><span class="lbl">Escurecer a foto atrás do texto: ${b.shade}%</span>
+            <input type="range" min="0" max="95" value=${b.shade} onInput=${(e) => upd({ shade: +e.target.value })} style=${{ width: '100%', accentColor: '#F51627' }} /></label>
+        </div>
+      </div>
+    </div>`}
+
+    ${tab === 'cursos' && c && html`<div class="ed">
+      <div class="panel ed-list" style=${{ padding: '10px', maxHeight: '760px', overflow: 'auto' }}>
+        ${courses().map((x) => html`<button aria-current=${x.id === csel} onClick=${() => setCsel(x.id)}>
+          <img src=${x.image} alt="" /><span style=${{ flex: 1, minWidth: 0 }}><span style=${{ display: 'block', fontWeight: 800, fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>${x.name}</span><span style=${{ display: 'block', fontSize: '12px', opacity: .7, fontWeight: 600 }}>${brandOf(x.brand).name}</span></span></button>`)}
+      </div>
+      <div style=${{ display: 'grid', gap: '20px' }}>
+        <div class="panel" style=${{ padding: '16px' }}>
+          <span style=${{ fontWeight: 800, display: 'block', marginBottom: '12px' }}>Pré-visualização dos cards</span>
+          <div style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: '16px', alignItems: 'start' }}>
+            <div style=${{ pointerEvents: 'none' }}><${CourseCard} c=${c} /></div>
+            ${c.kind === 'prep' && html`<div style=${{ pointerEvents: 'none' }}><${PrepCard} c=${c} /></div>`}
+          </div>
+        </div>
+        <div class="panel" style=${{ padding: '22px', display: 'grid', gap: '16px' }}>
+          ${F('Nome do curso', 'name', c, updC)}
+          <div class="two">${F('Texto grande do card (wordmark)', 'wordmark', c, updC)}${F('Selo', 'badge', c, updC)}</div>
+          ${F('Linha de apoio', 'tagline', c, updC)}
+          ${F('Descrição', 'desc', c, updC, { area: true })}
+          <div class="two">${F('Preço à vista', 'price', c, updC)}${F('Parcelamento', 'installments', c, updC)}</div>
+          <div class="two">${F('Texto do botão', 'cta', c, updC)}${F('Link do botão', 'link', c, updC, { hint: 'Checkout, página externa ou whatsapp' })}</div>
+          <${ImagePicker} label="Foto do curso" value=${c.image} onChange=${(v) => updC({ image: v })} focus=${c.focus} onFocus=${(v) => updC({ focus: v })} hint="Clique na foto para marcar o ponto que nunca pode ser cortado." />
+        </div>
+      </div>
+    </div>`}
+    <p style=${{ fontSize: '13px', color: 'var(--muted)', marginTop: '20px', lineHeight: 1.5 }}>Protótipo: as alterações ficam salvas só neste navegador. No site publicado, esta tela fica atrás de login e grava para todo mundo.</p>
+  </div>`;
+};
+
+const NotFound = () => html`<div class="view wrap" style=${{ paddingTop: '60px', textAlign: 'center' }}><h1 style=${{ fontSize: '40px', fontWeight: 800 }}>Página não encontrada</h1><a href="#/" class="btn btn-red press" style=${{ marginTop: '20px' }}>Voltar ao início</a></div>`;
+
+/* ===== Busca ===== */
+const Search = ({ onClose }) => {
+  const [t, setT] = useState('');
+  const inp = useRef(null);
+  useEffect(() => { inp.current?.focus(); const f = (e) => e.key === 'Escape' && onClose(); addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
+  const n = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const q = n(t.trim());
+  const cs = q ? courses().filter((c) => n(c.name + ' ' + c.tagline + ' ' + c.wordmark).includes(q)) : [];
+  const ps = q ? S.posts.filter((p) => n(p.title + ' ' + p.excerpt).includes(q)) : [];
+  const ls = q ? S.lives.filter((l) => n(l.title).includes(q)) : [];
+  const row = (href, title, sub, img) => html`<a href=${href} onClick=${onClose} style=${{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', borderRadius: '14px' }} class="press"><img src=${img} alt="" style=${{ width: '54px', height: '40px', objectFit: 'cover', borderRadius: '10px' }} /><span><span style=${{ display: 'block', fontWeight: 800, fontSize: '15px' }}>${title}</span><span style=${{ display: 'block', fontSize: '13px', color: 'var(--muted)' }}>${sub}</span></span></a>`;
+  return html`<div class="sheet-bg" onClick=${onClose}></div>
+  <div class="drop" role="dialog" aria-label="Buscar" style=${{ position: 'fixed', zIndex: 62, top: '12px', left: '50%', transform: 'translateX(-50%)', width: 'min(680px,calc(100vw - 24px))', maxHeight: '80vh', overflow: 'auto', borderRadius: '26px', background: 'var(--solid)', boxShadow: '0 30px 70px rgba(0,0,0,.35)', padding: '12px' }}>
+    <div style=${{ position: 'relative' }}>
+      <span style=${{ position: 'absolute', left: '16px', top: '15px', color: 'var(--muted)' }}>${I('search')}</span>
+      <input ref=${inp} class="field" style=${{ paddingLeft: '48px', minHeight: '52px', borderRadius: '18px', fontSize: '17px' }} placeholder="Buscar cursos, matérias e lives" value=${t} onInput=${(e) => setT(e.target.value)} aria-label="Buscar" />
+    </div>
+    ${q && !cs.length && !ps.length && !ls.length && html`<p style=${{ padding: '18px 8px', color: 'var(--muted)', fontWeight: 600 }}>Nada encontrado para “${t}”.</p>`}
+    ${cs.length > 0 && html`<p class="lbl" style=${{ margin: '16px 8px 4px' }}>CURSOS</p>${cs.map((c) => row('#/curso/' + c.id, c.name, brandOf(c.brand).name + ' · ' + KINDS[c.kind], c.image))}`}
+    ${ps.length > 0 && html`<p class="lbl" style=${{ margin: '16px 8px 4px' }}>BLOG</p>${ps.map((p) => row('#/post/' + p.slug, p.title, p.category, p.image))}`}
+    ${ls.length > 0 && html`<p class="lbl" style=${{ margin: '16px 8px 4px' }}>LIVES</p>${ls.map((l) => row('#/lives', l.title, fmtDate(l.date), l.image))}`}
+    ${!q && html`<div style=${{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '14px 4px 4px' }}>${['TEME', 'TEP', 'TEMI', 'POCUS', 'Atualiza', 'Choque'].map((x) => html`<button class="chip press" onClick=${() => setT(x)}>${x}</button>`)}</div>`}
+  </div>`;
+};
+
+/* ===== Estrutura ===== */
+const Nav = ({ route, dark, setDark, onSearch, onMenu }) => {
+  const [mega, setMega] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => { const f = (e) => { if (ref.current && !ref.current.contains(e.target)) setMega(false); }; addEventListener('pointerdown', f); return () => removeEventListener('pointerdown', f); }, []);
+  useEffect(() => setMega(false), [route.page, route.arg]);
+  return html`<header class="nav">
+    <div class="nav-in glass">
+      <a href="#/" aria-label="Grupo Talks, início" style=${{ display: 'flex', flex: 'none' }}><img src=${dark ? 'logo-dark.png' : 'logo-light.png'} alt="Grupo Talks" style=${{ height: '34px' }} /></a>
+      <nav class="nav-links" aria-label="Principal" ref=${ref} style=${{ position: 'relative' }}>
+        ${NAV.map((n) => n.mega
+          ? html`<button aria-expanded=${mega} onClick=${() => setMega(!mega)}>${n.label} ${I('down', 16)}</button>`
+          : html`<a href=${n.href} aria-current=${route.page === n.id || (n.id === 'cursos' && route.page === 'curso') || (n.id === 'blog' && route.page === 'post') ? 'page' : null}>${n.id === 'quiz' ? html`<span style=${{ color: '#F51627', display: 'inline-flex' }}>${I('spark', 16)}</span>` : null}${n.id === 'quiz' ? 'Quiz' : n.label}</a>`)}
+        ${mega && html`<div class="megamenu drop">
+          ${S.brands.map((b) => html`<a href=${'#/marca/' + b.id} style=${{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px', borderRadius: '18px', height: 'auto' }} class="press">
+            <span style=${{ width: '52px', height: '52px', borderRadius: '16px', background: A[b.tone].bg, flex: 'none' }}></span>
+            <span style=${{ display: 'block' }}><span style=${{ display: 'block', fontWeight: 800, fontSize: '16px', color: 'var(--ink)' }}>${b.name}</span><span style=${{ display: 'block', fontSize: '13px', color: 'var(--muted)', fontWeight: 600, marginTop: '2px', whiteSpace: 'normal' }}>${b.area}${soonTag(b)}</span></span></a>`)}
+        </div>`}
+      </nav>
+      <div style=${{ display: 'flex', gap: '6px', alignItems: 'center', marginLeft: 'auto', flex: 'none' }}>
+        <button class="icon-btn press" aria-label="Buscar" onClick=${onSearch}>${I('search')}</button>
+        <button class="icon-btn press" aria-label=${dark ? 'Modo claro' : 'Modo escuro'} onClick=${() => setDark(!dark)}>${I(dark ? 'sun' : 'moon')}</button>
+        <a class="btn btn-red btn-sm press nav-cta-desk" href=${S.portalAluno} target="_blank" rel="noopener">${I('user', 16)} Área do aluno</a>
+      </div>
+    </div>
+  </header>`;
+};
+
+const BottomNav = ({ route, onMenu }) => {
+  const it = (href, id, icon, label) => html`<a href=${href} aria-current=${route.page === id ? 'page' : null}>${I(icon, 22)}<span>${label}</span></a>`;
+  return html`<nav class="bottom-nav glass" aria-label="Atalhos">
+    ${it('#/', 'home', 'home', 'Início')}${it('#/cursos', 'cursos', 'grid', 'Cursos')}${it('#/quiz', 'quiz', 'spark', 'Quiz')}${it('#/blog', 'blog', 'book', 'Blog')}
+    <button onClick=${onMenu}>${I('menu', 22)}<span>Menu</span></button>
+  </nav>`;
+};
+
+const MenuSheet = ({ onClose }) => html`<div class="sheet-bg" onClick=${onClose}></div>
+  <div class="sheet" role="dialog" aria-label="Menu">
+    <div style=${{ width: '44px', height: '5px', borderRadius: '3px', background: 'var(--line)', margin: '4px auto 16px' }}></div>
+    <div style=${{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+      ${[['#/promocoes', 'tag', 'Condições especiais'], ['#/lives', 'live', 'Lives abertas'], ['#/sobre', 'user', 'Quem somos'], ['#/editar', 'edit', 'Editar banners']].map(([h, ic, l]) => html`<a href=${h} onClick=${onClose} class="press" style=${{ display: 'flex', alignItems: 'center', gap: '10px', padding: '16px', borderRadius: '18px', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)', fontWeight: 800 }}>${I(ic, 20)} ${l}</a>`)}
+    </div>
+    <p class="lbl" style=${{ margin: '22px 4px 10px' }}>NOSSAS MARCAS</p>
+    <div style=${{ display: 'grid', gap: '8px' }}>
+      ${S.brands.map((b) => html`<a href=${'#/marca/' + b.id} onClick=${onClose} style=${{ display: 'flex', alignItems: 'center', gap: '14px', padding: '12px', borderRadius: '18px', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>
+        <span style=${{ width: '40px', height: '40px', borderRadius: '13px', background: A[b.tone].bg }}></span><span style=${{ fontWeight: 800 }}>${b.name}<span style=${{ display: 'block', fontSize: '12.5px', color: 'var(--muted)', fontWeight: 600 }}>${b.area}${soonTag(b)}</span></span></a>`)}
+    </div>
+    <a class="btn btn-red press" style=${{ width: '100%', marginTop: '18px' }} href=${S.portalAluno} target="_blank" rel="noopener">${I('user', 18)} Área do aluno</a>
+  </div>`;
+
+const Footer = () => html`<footer class="foot">
+  <div class="wrap" style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '32px' }}>
+    <div style=${{ gridColumn: 'span 1' }}>
+      <img src="logo-dark.png" alt="Grupo Talks" style=${{ height: '36px' }} />
+      <p style=${{ marginTop: '14px', fontSize: '14px', lineHeight: 1.6, color: '#ABABAB' }}>Educação médica em Emergência, Medicina Intensiva, Pediatria e Clínica Médica.</p>
+      <div style=${{ display: 'flex', gap: '8px', marginTop: '16px' }}>
+        <a class="icon-btn" style=${{ background: 'rgba(255,255,255,.08)', color: '#FFFFFF', boxShadow: 'none' }} href=${S.instagram.grupo} target="_blank" rel="noopener" aria-label="Instagram">${I('ig')}</a>
+        <a class="icon-btn" style=${{ background: 'rgba(255,255,255,.08)', color: '#FFFFFF', boxShadow: 'none' }} href=${wa('Olá! Vim pelo site do Grupo Talks.')} target="_blank" rel="noopener" aria-label="WhatsApp">${I('wa')}</a>
+      </div>
+    </div>
+    <div><h4>Marcas</h4><ul>${S.brands.map((b) => html`<li><a href=${'#/marca/' + b.id}>${b.name}</a></li>`)}</ul></div>
+    <div><h4>Explore</h4><ul><li><a href="#/cursos">Cursos</a></li><li><a href="#/promocoes">Condições especiais</a></li><li><a href="#/lives">Lives abertas</a></li><li><a href="#/blog">Blog</a></li><li><a href="#/quiz">Qual curso é a sua cara?</a></li></ul></div>
+    <div><h4>Grupo Talks</h4><ul><li><a href="#/sobre">Quem somos</a></li><li><a href=${S.portalAluno} target="_blank" rel="noopener">Área do aluno</a></li><li><a href=${wa('Olá! Vim pelo site do Grupo Talks.')} target="_blank" rel="noopener">Central de atendimento</a></li><li><a href="#/editar">Área da equipe</a></li></ul></div>
+  </div>
+  <div class="wrap" style=${{ marginTop: '40px', paddingTop: '22px', borderTop: '1px solid rgba(255,255,255,.1)', fontSize: '13px', color: '#8A8A8A', display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
+    <span>© ${new Date().getFullYear()} Grupo Talks. [CNPJ] · [ENDEREÇO]</span><span>Protótipo · conteúdo ilustrativo</span>
+  </div>
+</footer>`;
+
+const App = () => {
+  const route = useRoute();
+  const [dark, setDark] = useState(() => { const s = localStorage.getItem('gt-site-dark'); return s ? s === '1' : matchMedia('(prefers-color-scheme: dark)').matches; });
+  const [search, setSearch] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [toast, setToast] = useState(null);
+  useEffect(() => { document.body.classList.toggle('dark', dark); localStorage.setItem('gt-site-dark', dark ? '1' : '0'); document.querySelector('meta[name=theme-color]').content = dark ? '#1A1A1A' : '#F1F1F1'; }, [dark]);
+  useEffect(() => { toastFn = (m) => { setToast(m); clearTimeout(toastFn.t); toastFn.t = setTimeout(() => setToast(null), 3200); }; }, []);
+  useEffect(() => { setMenu(false); setSearch(false); }, [route.page, route.arg]);
+  useEffect(() => { const f = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearch(true); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
+  const titles = { home: 'Grupo Talks · Educação médica', cursos: 'Cursos · Grupo Talks', promocoes: 'Condições especiais · Grupo Talks', lives: 'Lives abertas · Grupo Talks', blog: 'Blog · Grupo Talks', quiz: 'Qual curso é a sua cara? · Grupo Talks', sobre: 'Quem somos · Grupo Talks', editar: 'Editar banners · Grupo Talks' };
+  useEffect(() => {
+    const extra = route.page === 'curso' ? courseById(route.arg)?.name : route.page === 'post' ? S.posts.find((p) => p.slug === route.arg)?.title : route.page === 'marca' ? brandOf(route.arg).name : null;
+    document.title = extra ? extra + ' · Grupo Talks' : (titles[route.page] || titles.home);
+  }, [route.page, route.arg]);
+  const V = { home: Home, cursos: Cursos, marca: Marca, curso: Curso, promocoes: Promocoes, lives: Lives, blog: Blog, post: Post, quiz: Quiz, sobre: Sobre, editar: Editor }[route.page] || NotFound;
+  return html`<div class=${'theme ' + (dark ? 'theme-dark' : 'theme-light')}>
+    <a href="#conteudo" class="sr">Pular para o conteúdo</a>
+    <${Nav} route=${route} dark=${dark} setDark=${setDark} onSearch=${() => setSearch(true)} />
+    <main id="conteudo" key=${route.page + '/' + route.arg}><${V} id=${route.arg} slug=${route.arg} /></main>
+    <${Footer} />
+    <${BottomNav} route=${route} onMenu=${() => setMenu(true)} />
+    ${route.page !== 'editar' && html`<a class="proto press" href="#/editar">${I('edit', 16)} Editar banners</a>`}
+    ${search && html`<${Search} onClose=${() => setSearch(false)} />`}
+    ${menu && html`<${MenuSheet} onClose=${() => setMenu(false)} />`}
+    ${toast && html`<div class="toast" role="status" style=${{ position: 'fixed', left: '50%', bottom: '110px', transform: 'translateX(-50%)', zIndex: 70, maxWidth: 'calc(100vw - 32px)', padding: '14px 20px', borderRadius: '18px', background: '#333333', color: '#FFFFFF', fontWeight: 700, fontSize: '14.5px', boxShadow: '0 18px 40px rgba(0,0,0,.35)' }}>${toast}</div>`}
+  </div>`;
+};
+
+render(html`<${App} />`, document.getElementById('app'));
+</script>
+</body>
+</html>
