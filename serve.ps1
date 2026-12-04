@@ -15,6 +15,7 @@ while ($listener.IsListening) {
       $mime = $mimes[[IO.Path]::GetExtension($file).ToLower()]; if (-not $mime) { $mime = 'application/octet-stream' }
       $ctx.Response.ContentType = $mime
       $ctx.Response.Headers.Add('Cache-Control','no-store')
+      $ctx.Response.Headers.Add('Access-Control-Allow-Origin','*')
       $ctx.Response.ContentLength64 = $bytes.Length
       $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
     } else { $ctx.Response.StatusCode = 404 }

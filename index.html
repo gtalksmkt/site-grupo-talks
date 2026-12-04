@@ -215,6 +215,12 @@ textarea.field{padding:12px 14px;min-height:84px;resize:vertical;line-height:1.4
 .post-body p{margin:0 0 20px}
 .post-body h2{font-size:25px;font-weight:800;color:var(--ink);margin:36px 0 12px;line-height:1.2}
 .post-body blockquote{margin:30px 0;padding:6px 0 6px 22px;border-left:4px solid #F51627;font-size:22px;font-weight:700;line-height:1.4;color:var(--ink)}
+.post-body blockquote cite{display:block;margin-top:10px;font-size:15px;font-weight:700;font-style:normal;color:var(--muted)}
+.post-body figure{margin:30px 0}
+.post-body figure img{display:block;width:100%;border-radius:22px}
+.post-body figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted);text-align:center}
+.post-body a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.post-body strong{color:var(--ink)}
 
 /* ===== Quiz ===== */
 .qopt{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 18px;border-radius:20px;border:0;background:var(--card-strong);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;color:var(--ink)}
@@ -286,19 +292,39 @@ const GRUPO = { id: 'grupo', name: 'Grupo Talks', short: 'Grupo', tone: 'dark', 
 const brandOf = (id) => S.brands.find((b) => b.id === id) || GRUPO;
 const KINDS = { prep: 'Prova de título', online: 'Online', presencial: 'Presencial', gratuito: 'Gratuito' };
 
-/* ===== Conteúdo editável (o editor salva neste navegador) ===== */
-const KEY_B = 'gt-site-banners-v1', KEY_C = 'gt-site-courses-v1';
-const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+/* ===== Banners e blog: vêm de dados/*.json, gravados pelo Painel de Criação =====
+   ?preview: modo pré-visualização usado pelo painel (mostra rascunhos e recebe
+   o conteúdo ainda não publicado por postMessage).                               */
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+const getJson = (f) => fetch(f + '?v=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const [DB, DP] = await Promise.all([getJson('dados/banners.json'), getJson('dados/blog.json')]);
+S.banners = DB?.banners || S.banners || [];
+S.posts = DP?.posts || S.posts || [];
+S.categories = DP?.categories || S.categories || [];
+try { ['gt-site-banners-v1', 'gt-site-courses-v1'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
 const store = {
-  banners: load(KEY_B, S.banners),
-  courseEdits: load(KEY_C, {}),
+  banners: S.banners,
+  v: 0,
   subs: new Set(),
   set(patch) { Object.assign(this, patch); this.subs.forEach((f) => f()); }
 };
-const useStore = () => { const [, f] = useState(0); useEffect(() => { const s = () => f((n) => n + 1); store.subs.add(s); return () => store.subs.delete(s); }, []); return store; };
-const courses = () => S.courses.map((c) => ({ ...c, ...(store.courseEdits[c.id] || {}) }));
+const useStore = () => { const [, f] = useState(0); const seen = store.v; useEffect(() => { const s = () => f((n) => n + 1); store.subs.add(s); if (store.v !== seen) s(); return () => store.subs.delete(s); }, []); return store; };
+/* Matérias visíveis: publicadas e com data/hora já alcançada (dá para agendar) */
+const visiblePosts = () => (PREVIEW ? S.posts : S.posts.filter((p) => p.status !== 'rascunho' && new Date(p.date) <= new Date()));
+if (PREVIEW) {
+  addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.type !== 'gt-preview') return;
+    if (d.banners) S.banners = d.banners;
+    if (d.posts) S.posts = d.posts;
+    if (d.categories) S.categories = d.categories;
+    if (d.hash && location.hash !== d.hash) location.hash = d.hash;
+    store.set({ banners: S.banners, v: store.v + 1 });
+  });
+}
+const courses = () => S.courses;
 const courseById = (id) => courses().find((c) => c.id === id);
+const readTime = (p) => p.read || Math.max(1, Math.round((p.body || []).reduce((n, b) => n + (b[0] === 'img' ? 0 : String(b[1] || '').split(/\s+/).length), 0) / 200));
 
 /* ===== Utilidades ===== */
 const wa = (msg) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -611,7 +637,7 @@ const PostCard = ({ p, wide }) => html`<a href=${'#/post/' + p.slug} class="card
   <div style=${{ flex: wide ? '1 1 340px' : 1, padding: wide ? '30px' : '16px 18px 20px', display: 'flex', flexDirection: 'column', gap: '10px', justifyContent: wide ? 'center' : 'flex-start' }}>
     <div style=${{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', fontSize: '12.5px', fontWeight: 800, color: 'var(--muted)' }}>
       <span style=${{ color: brandOf(p.brand).id === 'grupo' ? '#F51627' : 'inherit', display: 'inline-flex', alignItems: 'center', gap: '6px' }}><span class="bdot" style=${{ background: brandOf(p.brand).color }}></span>${p.category}</span>
-      <span>·</span><span>${p.read} min de leitura</span>
+      <span>·</span><span>${readTime(p)} min de leitura</span>
     </div>
     <div style=${{ fontSize: wide ? 'clamp(24px,2.6vw,32px)' : '19px', fontWeight: 800, lineHeight: 1.2, letterSpacing: '-.02em' }}>${p.title}</div>
     <p style=${{ fontSize: wide ? '16.5px' : '14.5px', color: 'var(--muted)', lineHeight: 1.5 }}>${p.excerpt}</p>
@@ -630,7 +656,7 @@ const Home = () => {
   const now = Date.now();
   const upcoming = S.lives.filter((l) => new Date(l.date) > now - 2 * 36e5).sort((a, b) => new Date(a.date) - new Date(b.date));
   const past = S.lives.filter((l) => new Date(l.date) <= now - 2 * 36e5).sort((a, b) => new Date(b.date) - new Date(a.date));
-  const posts = [...S.posts].sort((a, b) => b.date.localeCompare(a.date));
+  const posts = [...visiblePosts()].sort((a, b) => b.date.localeCompare(a.date));
   return html`<div class="view">
     <${Hero} />
 
@@ -784,7 +810,7 @@ const Marca = ({ id }) => {
   const b = brandOf(id), t = A[b.tone];
   const cs = courses().filter((c) => c.brand === id);
   const ls = S.lives.filter((l) => l.brand === id && new Date(l.date) > Date.now());
-  const ps = S.posts.filter((p) => p.brand === id);
+  const ps = visiblePosts().filter((p) => p.brand === id);
   return html`<div class="view">
     <section class="wrap" style=${{ paddingTop: '22px' }}>
       <div style=${{ borderRadius: '32px', padding: 'clamp(28px,5vw,64px)', background: t.bg, color: t.fg, position: 'relative', overflow: 'hidden' }}>
@@ -906,7 +932,7 @@ const Lives = () => {
 const Blog = () => {
   useReveal([]);
   const [cat, setCat] = useState('all');
-  const posts = [...S.posts].sort((a, b) => b.date.localeCompare(a.date));
+  const posts = [...visiblePosts()].sort((a, b) => b.date.localeCompare(a.date));
   const list = posts.filter((p) => cat === 'all' || p.category === cat);
   const feat = cat === 'all' ? (posts.find((p) => p.featured) || posts[0]) : null;
   return html`<div class="view wrap" style=${{ paddingTop: '34px' }}>
@@ -921,14 +947,24 @@ const Blog = () => {
   </div>`;
 };
 
+/* Texto da matéria: **negrito**, [texto](link) e quebras de linha */
+const rich = (s = '') => String(s).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part) => {
+  const b = /^\*\*([^*]+)\*\*$/.exec(part);
+  if (b) return html`<strong>${b[1]}</strong>`;
+  const l = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+  if (l && /^(https?:|#|mailto:)/.test(l[2])) return html`<a href=${l[2]} target=${l[2].startsWith('#') ? null : '_blank'} rel="noopener">${l[1]}</a>`;
+  return part;
+});
+
 const Post = ({ slug }) => {
   useReveal([slug]);
-  const p = S.posts.find((x) => x.slug === slug);
+  const [share, setShare] = useState(false);
+  const p = visiblePosts().find((x) => x.slug === slug);
   if (!p) return html`<${NotFound} />`;
   const b = brandOf(p.brand);
-  const cta = courses().find((c) => c.brand === p.brand && c.kind === 'prep') || courseById('teme-2027');
-  const more = S.posts.filter((x) => x.slug !== slug).slice(0, 3);
-  const [share, setShare] = useState(false);
+  /* Botão do fim da matéria: o curso escolhido no painel ("nenhum" = sem botão) */
+  const cta = p.course === 'nenhum' ? null : (courseById(p.course) || courses().find((c) => c.brand === p.brand && c.kind === 'prep') || courseById('teme-2027'));
+  const more = visiblePosts().filter((x) => x.slug !== slug).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return html`<article class="view">
     <div class="wrap" style=${{ maxWidth: '820px', paddingTop: '34px' }}>
       <a href="#/blog" class="more" style=${{ color: 'var(--muted)', fontSize: '14px' }}>${I('left', 16)} Blog</a>
@@ -940,22 +976,25 @@ const Post = ({ slug }) => {
       <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginTop: '22px', paddingBottom: '22px', borderBottom: '1px solid var(--line)' }}>
         <div style=${{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: 700 }}>
           <span style=${{ display: 'grid', placeItems: 'center', width: '40px', height: '40px', borderRadius: '50%', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>${I('user', 18)}</span>
-          <span>${p.author}<span style=${{ display: 'block', color: 'var(--muted)', fontWeight: 600, fontSize: '13px' }}>${fmtDate(p.date)} · ${p.read} min de leitura</span></span>
+          <span>${p.author}<span style=${{ display: 'block', color: 'var(--muted)', fontWeight: 600, fontSize: '13px' }}>${fmtDate(p.date)} às ${fmtTime(p.date)} · ${readTime(p)} min de leitura</span></span>
         </div>
         <button class="btn btn-sm btn-ghost press" onClick=${() => { navigator.clipboard?.writeText(location.href); setShare(true); setTimeout(() => setShare(false), 1800); }}>${share ? 'Link copiado!' : 'Copiar link'}</button>
       </div>
     </div>
     <div class="wrap" style=${{ maxWidth: '1040px', marginTop: '28px' }}><img src=${p.image} alt="" style=${{ width: '100%', aspectRatio: '16/8', objectFit: 'cover', borderRadius: '28px', display: 'block' }} /></div>
     <div class="wrap post-body" style=${{ maxWidth: '760px', marginTop: '36px' }}>
-      ${p.body.map(([t, x]) => t === 'h' ? html`<h2>${x}</h2>` : t === 'q' ? html`<blockquote>${x}</blockquote>` : html`<p>${x}</p>`)}
+      ${(p.body || []).map(([t, x, y]) => t === 'h' ? html`<h2>${x}</h2>`
+        : t === 'q' ? html`<blockquote>${rich(x)}${y && html`<cite>${y}</cite>`}</blockquote>`
+        : t === 'img' ? html`<figure><img src=${x} alt=${y || ''} loading="lazy" />${y && html`<figcaption>${y}</figcaption>`}</figure>`
+        : html`<p>${rich(x)}</p>`)}
     </div>
-    <div class="wrap" style=${{ maxWidth: '760px', marginTop: '20px' }}>
+    ${cta && html`<div class="wrap" style=${{ maxWidth: '760px', marginTop: '20px' }}>
       <a href=${'#/curso/' + cta.id} class="card" style=${{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap', padding: '22px', borderRadius: '26px', background: toneOf(cta).bg, color: toneOf(cta).fg }}>
         <div style=${{ fontSize: '44px', fontWeight: 800, letterSpacing: '-.05em', lineHeight: 1 }}>${cta.wordmark}</div>
         <div style=${{ flex: '1 1 220px' }}><div style=${{ fontWeight: 800, fontSize: '18px' }}>${cta.name}</div><div style=${{ fontSize: '14.5px', opacity: .86, marginTop: '4px' }}>${cta.tagline}</div></div>
-        <span class="btn btn-sm" style=${{ background: toneOf(cta).fg, color: toneOf(cta).fg === '#FFFFFF' ? '#333333' : '#FFFFFF' }}>Conhecer ${I('arrow', 16)}</span>
+        <span class="btn btn-sm" style=${{ background: toneOf(cta).fg, color: toneOf(cta).fg === '#FFFFFF' ? '#333333' : '#FFFFFF' }}>${p.ctaText || 'Conhecer'} ${I('arrow', 16)}</span>
       </a>
-    </div>
+    </div>`}
     <section class="wrap sec reveal"><${SecHead} title="Leia também" href="#/blog" /><div class="grid">${more.map((x) => html`<${PostCard} p=${x} key=${x.slug} />`)}</div></section>
   </article>`;
 };
@@ -1066,173 +1105,8 @@ const Sobre = () => {
   </div>`;
 };
 
-/* =====================================================================
-   EDITOR — troca imagem e texto sem mexer em código
-   (no protótipo salva neste navegador; no site real, num painel com login)
-   ===================================================================== */
-const IMGS = ['teme-1.jpg', 'teme-2.jpg', 'teme-3.jpg', 'teme-4.jpg', 'teme-5.jpg', 'teme-6.jpg', 'atualiza.jpg', 'atualiza-m.jpg', 'atualiza-corredor.webp', 'ped-1-estetoscopio.webp', 'ped-2-exame.webp', 'ped-3-perfil.webp', 'professoras.jpg', 'pocus-2.jpg', 'clinic-professor.jpg', 'galeria-1.webp', 'galeria-2.webp', 'galeria-3.webp', 'galeria-5.webp', 'galeria-6.webp', 'galeria-8.webp', 'medico-certificado.jpg', 'foto-pratica-01.jpg', 'foto-pratica-02.jpg', 'foto-pratica-03.jpg', 'blog/sepse.jpg', 'blog/via-aerea.jpg', 'blog/trauma.jpg', 'blog/sca.jpg', 'blog/reanimacao.jpg', 'blog/insuficiencia-respiratoria.jpg', 'blog/emergencias-clinicas.jpg', 'blog/onco-hemato.jpg'].map((f) => 'img/' + f);
-
-const ImagePicker = ({ label, value, onChange, focus, onFocus, optional, hint }) => {
-  const [open, setOpen] = useState(false);
-  const file = useRef(null);
-  const up = (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    if (f.size > 2.5e6) { toastFn('Imagem grande demais para o protótipo (máx. 2,5 MB). No site real não terá esse limite.'); return; }
-    const r = new FileReader(); r.onload = () => onChange(r.result); r.readAsDataURL(f);
-  };
-  const pt = (focus || '50% 50%').split(' ');
-  return html`<div>
-    <span class="lbl">${label}</span>
-    ${value ? html`<div class="focus-pick" title=${onFocus ? 'Clique no ponto da foto que nunca pode ser cortado' : ''}
-        onClick=${(e) => { if (!onFocus) return; const img = e.currentTarget.querySelector('img'); const r = img.getBoundingClientRect(); const x = Math.round(((e.clientX - r.left) / r.width) * 100), y = Math.round(((e.clientY - r.top) / r.height) * 100); if (x < 0 || x > 100 || y < 0 || y > 100) return; onFocus(`${x}% ${y}%`); }}>
-        <img src=${value} alt="" />
-        ${onFocus && html`<i style=${{ left: `calc(${pt[0]})`, top: `calc(${pt[1]})` }} ref=${(el) => { if (!el) return; const img = el.parentNode.querySelector('img'); const sync = () => { const pr = el.parentNode.getBoundingClientRect(), r = img.getBoundingClientRect(); el.style.left = (r.left - pr.left + (parseFloat(pt[0]) / 100) * r.width) + 'px'; el.style.top = (r.top - pr.top + (parseFloat(pt[1]) / 100) * r.height) + 'px'; }; img.complete ? sync() : (img.onload = sync); }}></i>`}
-      </div>` : html`<div style=${{ padding: '18px', borderRadius: '14px', border: '1.5px dashed var(--line)', color: 'var(--muted)', fontSize: '13.5px', fontWeight: 600, textAlign: 'center' }}>${optional ? 'Sem foto própria: o celular usa a foto do computador, cortada pelo ponto de foco.' : 'Nenhuma imagem'}</div>`}
-    ${hint && html`<p style=${{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px', lineHeight: 1.45 }}>${hint}</p>`}
-    <div style=${{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
-      <button class="btn btn-sm btn-ghost press" onClick=${() => setOpen(!open)}>${I('grid', 16)} Escolher da biblioteca</button>
-      <button class="btn btn-sm btn-ghost press" onClick=${() => file.current.click()}>${I('upload', 16)} Enviar foto</button>
-      ${optional && value && html`<button class="btn btn-sm btn-ghost press" onClick=${() => onChange('')}>${I('trash', 16)} Remover</button>`}
-      <input type="file" accept="image/*" ref=${file} hidden onChange=${up} />
-    </div>
-    ${open && html`<div class="drop" style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(84px,1fr))', gap: '6px', marginTop: '10px', maxHeight: '220px', overflow: 'auto', padding: '6px', borderRadius: '14px', background: 'var(--card2)', boxShadow: 'inset 0 0 0 1px var(--line)' }}>
-      ${IMGS.map((s) => html`<button style=${{ padding: 0, border: 0, borderRadius: '10px', overflow: 'hidden', aspectRatio: '4/3', outline: s === value ? '3px solid #F51627' : 'none', background: '#333333' }} onClick=${() => { onChange(s); setOpen(false); }}><img src=${s} alt=${s} loading="lazy" style=${{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /></button>`)}
-    </div>`}
-  </div>`;
-};
-
-const DeskPreview = ({ children }) => {
-  const box = useRef(null);
-  const [sc, setSc] = useState(.5);
-  useEffect(() => { const ro = new ResizeObserver(([e]) => setSc(e.contentRect.width / 1200)); ro.observe(box.current); return () => ro.disconnect(); }, []);
-  return html`<div class="frame-desk" ref=${box} style=${{ height: 560 * sc + 'px' }}><div style=${{ transform: `scale(${sc})` }}>${children}</div></div>`;
-};
-
-const Editor = () => {
-  const st = useStore();
-  const [tab, setTab] = useState('banners');
-  const [sel, setSel] = useState(st.banners[0]?.id);
-  const [csel, setCsel] = useState(S.courses[0].id);
-  const [view, setView] = useState('both');
-  const b = st.banners.find((x) => x.id === sel) || st.banners[0];
-  const upd = (patch) => { const list = st.banners.map((x) => (x.id === b.id ? { ...x, ...patch } : x)); if (!save(KEY_B, list)) toastFn('O navegador ficou sem espaço. Use fotos menores.'); store.set({ banners: list }); };
-  const move = (d) => { const i = st.banners.indexOf(b), j = i + d; if (j < 0 || j >= st.banners.length) return; const l = [...st.banners]; [l[i], l[j]] = [l[j], l[i]]; save(KEY_B, l); store.set({ banners: l }); };
-  const add = () => { const n = { id: 'b-' + Date.now().toString(36), active: true, brand: 'grupo', tone: 'red', eyebrow: 'Novidade', title: 'Nome do produto', subtitle: 'Uma frase curta sobre o produto.', cta: 'Saiba mais', link: '#/cursos', cta2: '', link2: '', image: 'img/teme-2.jpg', imageMobile: '', focus: '50% 50%', side: 'left', shade: 65 }; const l = [...st.banners, n]; save(KEY_B, l); store.set({ banners: l }); setSel(n.id); };
-  const del = () => { if (!confirm(`Apagar o banner "${b.title}"?`)) return; const l = st.banners.filter((x) => x.id !== b.id); save(KEY_B, l); store.set({ banners: l }); setSel(l[0]?.id); };
-  const resetAll = () => { if (!confirm('Voltar todos os banners e cursos para o conteúdo original?')) return; localStorage.removeItem(KEY_B); localStorage.removeItem(KEY_C); store.set({ banners: S.banners, courseEdits: {} }); setSel(S.banners[0].id); toastFn('Conteúdo original restaurado.'); };
-  const exportJson = () => {
-    const data = { banners: st.banners, cursos: st.courseEdits };
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'conteudo-site-grupo-talks.json'; a.click();
-  };
-  const c = courseById(csel);
-  const updC = (patch) => { const e = { ...st.courseEdits, [csel]: { ...(st.courseEdits[csel] || {}), ...patch } }; if (!save(KEY_C, e)) toastFn('O navegador ficou sem espaço. Use fotos menores.'); store.set({ courseEdits: e }); };
-  const F = (label, key, obj, set, opts = {}) => html`<label style=${{ display: 'block' }}><span class="lbl">${label}</span>
-    ${opts.area ? html`<textarea class="field" rows="3" value=${obj[key] || ''} onInput=${(e) => set({ [key]: e.target.value })}></textarea>`
-      : html`<input class="field" value=${obj[key] || ''} placeholder=${opts.ph || ''} onInput=${(e) => set({ [key]: e.target.value })} />`}
-    ${opts.hint && html`<span style=${{ display: 'block', fontSize: '12px', color: 'var(--muted)', marginTop: '5px' }}>${opts.hint}</span>`}</label>`;
-  const Sel = (label, key, obj, set, options) => html`<label style=${{ display: 'block' }}><span class="lbl">${label}</span>
-    <select class="field" value=${obj[key]} onChange=${(e) => set({ [key]: e.target.value })}>${options.map(([v, l]) => html`<option value=${v}>${l}</option>`)}</select></label>`;
-  const brandOpts = [['grupo', 'Grupo Talks'], ...S.brands.map((x) => [x.id, x.name])];
-
-  return html`<div class="view wrap" style=${{ paddingTop: '30px' }}>
-    <div style=${{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
-      <div>
-        <span class="tag" style=${{ background: '#F5EE16', color: '#333333' }}>${I('edit', 14)} Área da equipe</span>
-        <h1 style=${{ fontSize: 'clamp(30px,4vw,44px)', fontWeight: 800, marginTop: '12px' }}>Editar banners e cursos</h1>
-        <p style=${{ color: 'var(--muted)', marginTop: '8px', maxWidth: '700px', lineHeight: 1.5 }}>A foto entra sem texto. O nome do produto, o selo, a frase e os botões são escritos aqui e se ajustam sozinhos ao computador e ao celular. Veja ao lado como fica nos dois.</p>
-      </div>
-      <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-        <button class="btn btn-sm btn-ghost press" onClick=${resetAll}>${I('undo', 16)} Restaurar original</button>
-        <button class="btn btn-sm btn-ghost press" onClick=${exportJson}>${I('dl', 16)} Exportar</button>
-        <a class="btn btn-sm btn-red press" href="#/">${I('eye', 16)} Ver no site</a>
-      </div>
-    </div>
-    <div style=${{ display: 'flex', gap: '8px', margin: '22px 0' }}>
-      <button class="chip press" aria-pressed=${tab === 'banners'} onClick=${() => setTab('banners')}>Banners da página inicial</button>
-      <button class="chip press" aria-pressed=${tab === 'cursos'} onClick=${() => setTab('cursos')}>Cursos</button>
-    </div>
-
-    ${tab === 'banners' && b && html`<div class="ed">
-      <div class="panel ed-list" style=${{ padding: '10px' }}>
-        ${st.banners.map((x, k) => html`<button aria-current=${x.id === b.id} onClick=${() => setSel(x.id)}>
-          <img src=${x.image} alt="" style=${{ opacity: x.active ? 1 : .35 }} />
-          <span style=${{ flex: 1, minWidth: 0 }}><span style=${{ display: 'block', fontWeight: 800, fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>${x.title}</span><span style=${{ display: 'block', fontSize: '12px', opacity: .7, fontWeight: 600 }}>${k + 1}º · ${x.active ? 'No ar' : 'Oculto'}</span></span>
-        </button>`)}
-        <button onClick=${add} style=${{ justifyContent: 'center', fontWeight: 800, marginTop: '6px', boxShadow: 'inset 0 0 0 1.5px var(--line)', minHeight: '46px' }}>${I('plus', 18)} Novo banner</button>
-      </div>
-      <div style=${{ display: 'grid', gap: '20px' }}>
-        <div class="panel" style=${{ padding: '16px' }}>
-          <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '12px' }}>
-            <span style=${{ fontWeight: 800 }}>Pré-visualização</span>
-            <div style=${{ display: 'flex', gap: '6px' }}>
-              <button class="chip press" style=${{ minHeight: '34px' }} aria-pressed=${view === 'both'} onClick=${() => setView('both')}>Os dois</button>
-              <button class="chip press" style=${{ minHeight: '34px' }} aria-pressed=${view === 'desk'} onClick=${() => setView('desk')}>${I('desk', 16)} Computador</button>
-              <button class="chip press" style=${{ minHeight: '34px' }} aria-pressed=${view === 'phone'} onClick=${() => setView('phone')}>${I('phone', 16)} Celular</button>
-            </div>
-          </div>
-          <div style=${{ display: 'grid', gridTemplateColumns: view === 'both' ? 'minmax(0,1fr) 300px' : '1fr', gap: '16px', alignItems: 'start' }} class="ed-prev">
-            ${view !== 'phone' && html`<${DeskPreview}><${Banner} b=${b} mode="desktop" /><//>`}
-            ${view !== 'desk' && html`<div class="phone" style=${{ width: view === 'both' ? '300px' : '360px' }}><div class=${'phone-scr ' + (document.body.classList.contains('dark') ? 'theme-dark' : 'theme-light')}><div style=${{ padding: '10px' }}><${Banner} b=${b} mode="mobile" /></div></div></div>`}
-          </div>
-        </div>
-        <div class="panel" style=${{ padding: '22px', display: 'grid', gap: '16px' }}>
-          <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-            <button class="btn btn-sm press" style=${{ background: b.active ? '#92FF29' : 'var(--chip)', color: '#333333', boxShadow: 'inset 0 0 0 1px var(--line)' }} onClick=${() => upd({ active: !b.active })}>${I(b.active ? 'eye' : 'eyeoff', 16)} ${b.active ? 'No ar' : 'Oculto'}</button>
-            <button class="btn btn-sm btn-ghost press" onClick=${() => move(-1)} aria-label="Subir">${I('up', 16)} Subir</button>
-            <button class="btn btn-sm btn-ghost press" onClick=${() => move(1)} aria-label="Descer">${I('down', 16)} Descer</button>
-            <button class="btn btn-sm btn-ghost press" style=${{ marginLeft: 'auto', color: '#F51627' }} onClick=${del}>${I('trash', 16)} Apagar</button>
-          </div>
-          <h3 style=${{ fontSize: '17px', fontWeight: 800, marginTop: '4px' }}>Texto do banner</h3>
-          <div class="two">${F('Selo', 'eyebrow', b, upd, { ph: 'Ex.: Inscrições abertas' })}${Sel('Marca', 'brand', b, upd, brandOpts)}</div>
-          ${F('Nome do produto', 'title', b, upd)}
-          ${F('Logo do produto (PNG transparente, opcional: aparece no lugar do nome)', 'logo', b, upd, { ph: 'Ex.: img/atualiza-logo-branca.png' })}
-          ${F('Frase de apoio', 'subtitle', b, upd, { area: true })}
-          <div class="two">${F('Botão principal', 'cta', b, upd)}${F('Link do botão', 'link', b, upd, { hint: 'Página do site (#/curso/tep), link externo ou whatsapp' })}</div>
-          <div class="two">${F('Segundo botão (opcional)', 'cta2', b, upd)}${F('Link do segundo botão', 'link2', b, upd)}</div>
-          <h3 style=${{ fontSize: '17px', fontWeight: 800, marginTop: '6px' }}>Imagens (sem texto)</h3>
-          <div class="two">
-            <${ImagePicker} label="Foto para computador" value=${b.image} onChange=${(v) => upd({ image: v })} focus=${b.focus} onFocus=${(v) => upd({ focus: v })} hint="Clique na foto para marcar o ponto que nunca pode ser cortado (rosto, equipamento)." />
-            <${ImagePicker} label="Foto para celular (opcional)" value=${b.imageMobile} onChange=${(v) => upd({ imageMobile: v })} optional=${true} hint="Use uma versão vertical ou mais fechada, se tiver." />
-          </div>
-          <h3 style=${{ fontSize: '17px', fontWeight: 800, marginTop: '6px' }}>Aparência</h3>
-          <div class="two">
-            ${Sel('Cor do fundo do texto no celular', 'tone', b, upd, TONES)}
-
-          </div>
-          <label><span class="lbl">Escurecer a foto atrás do texto: ${b.shade}%</span>
-            <input type="range" min="0" max="95" value=${b.shade} onInput=${(e) => upd({ shade: +e.target.value })} style=${{ width: '100%', accentColor: '#F51627' }} /></label>
-        </div>
-      </div>
-    </div>`}
-
-    ${tab === 'cursos' && c && html`<div class="ed">
-      <div class="panel ed-list" style=${{ padding: '10px', maxHeight: '760px', overflow: 'auto' }}>
-        ${courses().map((x) => html`<button aria-current=${x.id === csel} onClick=${() => setCsel(x.id)}>
-          <img src=${x.image} alt="" /><span style=${{ flex: 1, minWidth: 0 }}><span style=${{ display: 'block', fontWeight: 800, fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>${x.name}</span><span style=${{ display: 'block', fontSize: '12px', opacity: .7, fontWeight: 600 }}>${brandOf(x.brand).name}</span></span></button>`)}
-      </div>
-      <div style=${{ display: 'grid', gap: '20px' }}>
-        <div class="panel" style=${{ padding: '16px' }}>
-          <span style=${{ fontWeight: 800, display: 'block', marginBottom: '12px' }}>Pré-visualização dos cards</span>
-          <div style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: '16px', alignItems: 'start' }}>
-            <div style=${{ pointerEvents: 'none' }}><${CourseCard} c=${c} /></div>
-            ${c.kind === 'prep' && html`<div style=${{ pointerEvents: 'none' }}><${PrepCard} c=${c} /></div>`}
-          </div>
-        </div>
-        <div class="panel" style=${{ padding: '22px', display: 'grid', gap: '16px' }}>
-          ${F('Nome do curso', 'name', c, updC)}
-          <div class="two">${F('Texto grande do card (wordmark)', 'wordmark', c, updC)}${F('Selo', 'badge', c, updC)}</div>
-          ${F('Linha de apoio', 'tagline', c, updC)}
-          ${F('Descrição', 'desc', c, updC, { area: true })}
-          <div class="two">${F('Preço (se não houver parcelamento)', 'price', c, updC)}${F('Parcelamento', 'installments', c, updC)}</div>
-          <div class="two">${F('Texto do botão', 'cta', c, updC)}${F('Link do botão', 'link', c, updC, { hint: 'Checkout, página externa ou whatsapp' })}</div>
-          <${ImagePicker} label="Foto do curso" value=${c.image} onChange=${(v) => updC({ image: v })} focus=${c.focus} onFocus=${(v) => updC({ focus: v })} hint="Clique na foto para marcar o ponto que nunca pode ser cortado." />
-        </div>
-      </div>
-    </div>`}
-    <p style=${{ fontSize: '13px', color: 'var(--muted)', marginTop: '20px', lineHeight: 1.5 }}>Protótipo: as alterações ficam salvas só neste navegador. No site publicado, esta tela fica atrás de login e grava para todo mundo.</p>
-  </div>`;
-};
-
+/* A antiga tela #/editar virou o Painel de Criação (repositório separado, com login) */
+const ToPanel = () => { useEffect(() => { location.replace(S.painel); }, []); return html`<div class="view wrap" style=${{ paddingTop: '60px', textAlign: 'center' }}><p>Abrindo o Painel de Criação…</p></div>`; };
 const NotFound = () => html`<div class="view wrap" style=${{ paddingTop: '60px', textAlign: 'center' }}><h1 style=${{ fontSize: '40px', fontWeight: 800 }}>Página não encontrada</h1><a href="#/" class="btn btn-red press" style=${{ marginTop: '20px' }}>Voltar ao início</a></div>`;
 
 /* ===== Busca ===== */
@@ -1243,7 +1117,7 @@ const Search = ({ onClose }) => {
   const n = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const q = n(t.trim());
   const cs = q ? courses().filter((c) => n(c.name + ' ' + c.tagline + ' ' + c.wordmark).includes(q)) : [];
-  const ps = q ? S.posts.filter((p) => n(p.title + ' ' + p.excerpt).includes(q)) : [];
+  const ps = q ? visiblePosts().filter((p) => n(p.title + ' ' + p.excerpt).includes(q)) : [];
   const ls = q ? S.lives.filter((l) => n(l.title).includes(q)) : [];
   const row = (href, title, sub, img) => html`<a href=${href} onClick=${onClose} style=${{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', borderRadius: '14px' }} class="press"><img src=${img} alt="" style=${{ width: '54px', height: '40px', objectFit: 'cover', borderRadius: '10px' }} /><span><span style=${{ display: 'block', fontWeight: 800, fontSize: '15px' }}>${title}</span><span style=${{ display: 'block', fontSize: '13px', color: 'var(--muted)' }}>${sub}</span></span></a>`;
   return html`<div class="sheet-bg" onClick=${onClose}></div>
@@ -1300,7 +1174,7 @@ const MenuSheet = ({ onClose }) => html`<div class="sheet-bg" onClick=${onClose}
   <div class="sheet" role="dialog" aria-label="Menu">
     <div style=${{ width: '44px', height: '5px', borderRadius: '3px', background: 'var(--line)', margin: '4px auto 16px' }}></div>
     <div style=${{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-      ${[['#/promocoes', 'tag', 'Condições especiais'], ['#/lives', 'live', 'Lives abertas'], ['#/sobre', 'user', 'Quem somos'], ['#/editar', 'edit', 'Editar banners']].map(([h, ic, l]) => html`<a href=${h} onClick=${onClose} class="press" style=${{ display: 'flex', alignItems: 'center', gap: '10px', padding: '16px', borderRadius: '18px', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)', fontWeight: 800 }}>${I(ic, 20)} ${l}</a>`)}
+      ${[['#/promocoes', 'tag', 'Condições especiais'], ['#/lives', 'live', 'Lives abertas'], ['#/sobre', 'user', 'Quem somos']].map(([h, ic, l]) => html`<a href=${h} onClick=${onClose} class="press" style=${{ display: 'flex', alignItems: 'center', gap: '10px', padding: '16px', borderRadius: '18px', background: 'var(--chip)', boxShadow: 'inset 0 0 0 1px var(--line)', fontWeight: 800 }}>${I(ic, 20)} ${l}</a>`)}
     </div>
     <p class="lbl" style=${{ margin: '22px 4px 10px' }}>NOSSAS MARCAS</p>
     <div style=${{ display: 'grid', gap: '8px' }}>
@@ -1322,7 +1196,7 @@ const Footer = () => html`<footer class="foot">
     </div>
     <div><h4>Marcas</h4><ul>${S.brands.map((b) => html`<li><a href=${'#/marca/' + b.id}>${b.name}</a></li>`)}</ul></div>
     <div><h4>Explore</h4><ul><li><a href="#/cursos">Cursos</a></li><li><a href="#/promocoes">Condições especiais</a></li><li><a href="#/lives">Lives abertas</a></li><li><a href="#/blog">Blog</a></li><li><a href="#/quiz">Qual curso é a sua cara?</a></li></ul></div>
-    <div><h4>Grupo Talks</h4><ul><li><a href="#/sobre">Quem somos</a></li><li><a href=${S.portalAluno} target="_blank" rel="noopener">Área do aluno</a></li><li><a href=${wa('Olá! Vim pelo site do Grupo Talks.')} target="_blank" rel="noopener">Central de atendimento</a></li><li><a href="#/editar">Área da equipe</a></li></ul></div>
+    <div><h4>Grupo Talks</h4><ul><li><a href="#/sobre">Quem somos</a></li><li><a href=${S.portalAluno} target="_blank" rel="noopener">Área do aluno</a></li><li><a href=${wa('Olá! Vim pelo site do Grupo Talks.')} target="_blank" rel="noopener">Central de atendimento</a></li><li><a href=${S.painel} target="_blank" rel="noopener">Área da equipe</a></li></ul></div>
   </div>
   <div class="wrap" style=${{ marginTop: '40px', paddingTop: '22px', borderTop: '1px solid rgba(255,255,255,.1)', fontSize: '13px', color: '#8A8A8A', display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
     <span>© ${new Date().getFullYear()} Grupo Talks. [CNPJ] · [ENDEREÇO]</span><span>Protótipo · conteúdo ilustrativo</span>
@@ -1330,6 +1204,7 @@ const Footer = () => html`<footer class="foot">
 </footer>`;
 
 const App = () => {
+  useStore();
   const route = useRoute();
   const [dark, setDark] = useState(() => { const s = localStorage.getItem('gt-site-dark'); return s ? s === '1' : matchMedia('(prefers-color-scheme: dark)').matches; });
   const [search, setSearch] = useState(false);
@@ -1339,19 +1214,18 @@ const App = () => {
   useEffect(() => { toastFn = (m) => { setToast(m); clearTimeout(toastFn.t); toastFn.t = setTimeout(() => setToast(null), 3200); }; }, []);
   useEffect(() => { setMenu(false); setSearch(false); }, [route.page, route.arg]);
   useEffect(() => { const f = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearch(true); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
-  const titles = { home: 'Grupo Talks · Educação médica', cursos: 'Cursos · Grupo Talks', promocoes: 'Condições especiais · Grupo Talks', lives: 'Lives abertas · Grupo Talks', blog: 'Blog · Grupo Talks', quiz: 'Qual curso é a sua cara? · Grupo Talks', sobre: 'Quem somos · Grupo Talks', editar: 'Editar banners · Grupo Talks' };
+  const titles = { home: 'Grupo Talks · Educação médica', cursos: 'Cursos · Grupo Talks', promocoes: 'Condições especiais · Grupo Talks', lives: 'Lives abertas · Grupo Talks', blog: 'Blog · Grupo Talks', quiz: 'Qual curso é a sua cara? · Grupo Talks', sobre: 'Quem somos · Grupo Talks' };
   useEffect(() => {
-    const extra = route.page === 'curso' ? courseById(route.arg)?.name : route.page === 'post' ? S.posts.find((p) => p.slug === route.arg)?.title : route.page === 'marca' ? brandOf(route.arg).name : null;
+    const extra = route.page === 'curso' ? courseById(route.arg)?.name : route.page === 'post' ? visiblePosts().find((p) => p.slug === route.arg)?.title : route.page === 'marca' ? brandOf(route.arg).name : null;
     document.title = extra ? extra + ' · Grupo Talks' : (titles[route.page] || titles.home);
   }, [route.page, route.arg]);
-  const V = { home: Home, cursos: Cursos, marca: Marca, curso: Curso, promocoes: Promocoes, lives: Lives, blog: Blog, post: Post, quiz: Quiz, sobre: Sobre, editar: Editor }[route.page] || NotFound;
+  const V = { home: Home, cursos: Cursos, marca: Marca, curso: Curso, promocoes: Promocoes, lives: Lives, blog: Blog, post: Post, quiz: Quiz, sobre: Sobre, editar: ToPanel }[route.page] || NotFound;
   return html`<div class=${'theme ' + (dark ? 'theme-dark' : 'theme-light')}>
     <a href="#conteudo" class="sr">Pular para o conteúdo</a>
     <${Nav} route=${route} dark=${dark} setDark=${setDark} onSearch=${() => setSearch(true)} />
     <main id="conteudo" key=${route.page + '/' + route.arg}><${V} id=${route.arg} slug=${route.arg} /></main>
     <${Footer} />
     <${BottomNav} route=${route} onMenu=${() => setMenu(true)} />
-    ${route.page !== 'editar' && html`<a class="proto press" href="#/editar">${I('edit', 16)} Editar banners</a>`}
     ${search && html`<${Search} onClose=${() => setSearch(false)} />`}
     ${menu && html`<${MenuSheet} onClose=${() => setMenu(false)} />`}
     ${toast && html`<div class="toast" role="status" style=${{ position: 'fixed', left: '50%', bottom: '110px', transform: 'translateX(-50%)', zIndex: 70, maxWidth: 'calc(100vw - 32px)', padding: '14px 20px', borderRadius: '18px', background: '#333333', color: '#FFFFFF', fontWeight: 700, fontSize: '14.5px', boxShadow: '0 18px 40px rgba(0,0,0,.35)' }}>${toast}</div>`}
@@ -1359,6 +1233,7 @@ const App = () => {
 };
 
 render(html`<${App} />`, document.getElementById('app'));
+if (PREVIEW && parent !== window) parent.postMessage({ type: 'gt-preview-ready' }, '*');
 </script>
 </body>
 </html>

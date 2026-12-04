@@ -1,7 +1,8 @@
 /* =====================================================================
    CONTEÚDO DO SITE GRUPO TALKS
    Tudo o que aparece no site sai daqui. Para trocar um texto, edite
-   este arquivo (ou use a tela "Editar banners" do próprio site).
+   este arquivo. Banners e blog ficam em dados/ e são editados pelo
+   Painel de Criação (área da equipe), que grava direto neste repositório.
    Imagens ficam em /img e entram SEM TEXTO: o nome do produto, o selo,
    o subtítulo e o botão são texto do site e se adaptam ao celular.
    O que está entre colchetes, ex.: [PREÇO], ainda precisa ser preenchido.
@@ -10,6 +11,7 @@
 window.SITE = {
   whatsapp: '5585998302705',
   portalAluno: 'https://gtalksmkt.github.io/portal-aluno/',
+  painel: 'https://gtalksmkt.github.io/painel-conteudo-talks/',
   instagram: {
     grupo: 'https://instagram.com/grupotalks',
     emergency: 'https://instagram.com/emergencytalks',
@@ -35,33 +37,7 @@ window.SITE = {
   ],
 
   /* ---------- Banners da página inicial ----------
-     image: foto para computador (paisagem, sem texto)
-     imageMobile: foto para celular (opcional; se vazio, usa a mesma com o foco abaixo)
-     focus: ponto da foto que nunca pode ser cortado, em % (x y)
-     side: lado do texto no computador (left ou right)
-     shade: quanto escurecer a foto atrás do texto (0 a 100)             */
-  banners: [
-    { id: 'b-teme', active: true, brand: 'emergency', tone: 'red',
-      eyebrow: 'Inscrições abertas', title: 'Preparatório TEME 2027',
-      subtitle: 'Aulas, banco de questões, simulados e flashcards para chegar pronto à prova de título de Medicina de Emergência.',
-      cta: 'Conhecer o curso', link: '#/curso/teme-2027', cta2: 'Falar com a central', link2: 'whatsapp',
-      image: 'img/teme-1.jpg', imageMobile: '', focus: '62% 40%', side: 'left', shade: 70 },
-    { id: 'b-atualiza', active: true, brand: 'emergency', tone: 'dark',
-      eyebrow: 'Novo', title: 'Atualiza Talks ME', logo: 'img/atualiza-logo-branca.png',
-      subtitle: 'Toda segunda, o que mudou nas diretrizes e o que muda na sua conduta no plantão.',
-      cta: 'Quero me atualizar', link: '#/curso/atualiza', cta2: '', link2: '',
-      image: 'img/atualiza.jpg', imageMobile: 'img/atualiza-m.jpg', focus: '70% 50%', side: 'left', shade: 55 },
-    { id: 'b-tep', active: true, brand: 'ped', tone: 'blue',
-      eyebrow: 'Ped Talks', title: 'Preparatório TEP',
-      subtitle: 'O título de especialista em Pediatria com quem vive a pediatria de verdade.',
-      cta: 'Ver o preparatório', link: '#/curso/tep', cta2: '', link2: '',
-      image: 'img/ped-2-exame.webp', imageMobile: '', focus: '55% 45%', side: 'left', shade: 60 },
-    { id: 'b-pocus', active: true, brand: 'emergency', tone: 'purple',
-      eyebrow: 'Presencial · São Paulo', title: 'The Big Pocus',
-      subtitle: 'Dois dias de ultrassom à beira do leito com prática em modelo. 05 e 06 de março.',
-      cta: 'Garantir minha vaga', link: '#/curso/big-pocus', cta2: '', link2: '',
-      image: 'img/galeria-8.webp', imageMobile: 'img/pocus-2.jpg', focus: '50% 50%', side: 'left', shade: 65 }
-  ],
+     Ficam em dados/banners.json e são editados pelo Painel de Criação.  */
 
   /* ---------- Cursos ----------
      kind: prep (prova de título) · online · presencial · gratuito
@@ -184,75 +160,9 @@ window.SITE = {
     { id: 'g2', brand: 'emergency', date: '2026-11-25T19:00:00', title: 'Atualiza Talks ME ao vivo do CBMEDE', host: 'Emergency Talks', link: '[LINK DA GRAVAÇÃO]', image: 'img/atualiza-corredor.webp' }
   ],
 
-  /* ---------- Blog ---------- */
-  categories: ['Prova de título', 'Plantão', 'Carreira', 'Novidades'],
-  posts: [
-    { slug: 'cronograma-teme-2027', brand: 'emergency', category: 'Prova de título', featured: true,
-      title: 'Como montar o seu cronograma para o TEME 2027 sem largar o plantão',
-      excerpt: 'Um método simples para dividir a semana entre aulas, questões e revisão, mesmo com escala cheia.',
-      image: 'img/teme-5.jpg', author: '[AUTOR]', date: '2026-11-28', read: 6,
-      body: [
-        ['p', 'Quem estuda para a prova de título de Medicina de Emergência quase nunca tem a semana livre. O plantão não espera, e o cronograma precisa caber na vida real, não o contrário.'],
-        ['h', '1. Comece pelo calendário, não pelo conteúdo'],
-        ['p', 'Antes de listar temas, marque na agenda os plantões fixos das próximas semanas. O que sobrar é o seu tempo real de estudo. Planejar em cima dele evita a frustração de um cronograma impossível.'],
-        ['h', '2. Blocos curtos e fixos'],
-        ['p', 'Blocos de 50 minutos, sempre no mesmo horário, rendem mais do que maratonas no dia de folga. Depois do plantão noturno, troque aula nova por questões ou flashcards: exige menos e mantém o ritmo.'],
-        ['h', '3. Questões desde a primeira semana'],
-        ['p', 'Não deixe as questões para o fim. Resolver questões do tema que você acabou de estudar mostra o que a prova cobra e o que ficou para trás.'],
-        ['q', 'O melhor cronograma é o que você consegue cumprir na semana mais difícil do mês.'],
-        ['h', '4. Revisão programada'],
-        ['p', 'Reserve um bloco por semana só para revisar. No Preparatório TEME, os flashcards com revisão espaçada fazem essa conta por você.']
-      ] },
-    { slug: 'tep-o-que-mais-cai', brand: 'ped', category: 'Prova de título',
-      title: 'TEP: como identificar os temas que mais caem',
-      excerpt: 'Um jeito prático de usar provas anteriores para priorizar o estudo da prova de Pediatria.',
-      image: 'img/ped-3-perfil.webp', author: '[AUTORA]', date: '2026-11-24', read: 5,
-      body: [
-        ['p', 'Provas anteriores são o melhor mapa do que a banca valoriza. O segredo é usá-las para decidir prioridade, não só para treinar.'],
-        ['h', 'Faça um inventário por tema'],
-        ['p', 'Liste as questões das últimas provas por grande área e conte quantas vezes cada tema aparece. Os temas que se repetem entram primeiro no seu cronograma.'],
-        ['h', 'Estude o que a questão pede, não o capítulo inteiro'],
-        ['p', 'Leia os comentários das questões e anote o ponto exato cobrado. É ele que você precisa dominar.']
-      ] },
-    { slug: 'via-aerea-checklist', brand: 'emergency', category: 'Plantão',
-      title: 'Via aérea no pronto-socorro: por que usar checklist',
-      excerpt: 'Checklists reduzem esquecimentos em momentos de pressão. Veja como montar o da sua equipe.',
-      image: 'img/blog/via-aerea.jpg', author: '[AUTOR]', date: '2026-11-20', read: 4,
-      body: [
-        ['p', 'Em situações de alta pressão, até equipes experientes esquecem etapas simples. O checklist existe para tirar da memória o que pode ser lido.'],
-        ['h', 'Curto e visível'],
-        ['p', 'Um bom checklist cabe em uma folha, fica pendurado na sala de emergência e é lido em voz alta antes do procedimento.'],
-        ['h', 'Feito pela equipe'],
-        ['p', 'Construa o checklist com a sua equipe e com o protocolo da sua instituição. Quem participa da construção usa mais.']
-      ] },
-    { slug: 'temi-ventilacao', brand: 'intensive', category: 'Prova de título',
-      title: 'TEMI: como estudar ventilação mecânica para a prova',
-      excerpt: 'Do conceito à questão: um roteiro para não travar nos cálculos e nas curvas.',
-      image: 'img/blog/insuficiencia-respiratoria.jpg', author: '[AUTOR]', date: '2026-11-14', read: 5,
-      body: [
-        ['p', 'Ventilação mecânica assusta pela quantidade de números, mas a prova costuma cobrar raciocínio, não decoreba.'],
-        ['h', 'Entenda antes de decorar'],
-        ['p', 'Domine os conceitos de complacência e resistência antes de partir para as curvas. Com eles, a maioria das questões se resolve por lógica.']
-      ] },
-    { slug: 'carreira-emergencista', brand: 'grupo', category: 'Carreira',
-      title: 'Título de especialista: o que muda na sua carreira',
-      excerpt: 'RQE, mercado e remuneração: por que o título vale o esforço.',
-      image: 'img/medico-certificado.jpg', author: '[AUTOR]', date: '2026-11-08', read: 4,
-      body: [
-        ['p', 'O título de especialista abre portas: registro de qualificação de especialista (RQE), concursos, coordenação e mais reconhecimento no mercado.'],
-        ['h', 'Um investimento de médio prazo'],
-        ['p', 'A preparação leva meses, mas o retorno acompanha toda a carreira.']
-      ] },
-    { slug: 'atualiza-no-cbmede', brand: 'emergency', category: 'Novidades',
-      title: 'Atualiza Talks ME foi lançado no CBMEDE 2026',
-      excerpt: 'O novo produto de atualização contínua da Emergency Talks chegou. Veja como funciona.',
-      image: 'img/atualiza-corredor.webp', author: 'Grupo Talks', date: '2026-11-26', read: 3,
-      body: [
-        ['p', 'O Atualiza Talks ME foi apresentado no estande do Grupo Talks no CBMEDE 2026, no Rio de Janeiro.'],
-        ['h', 'Como funciona'],
-        ['p', 'Toda segunda-feira, uma aula curta sobre o que mudou nas diretrizes de emergência e no que isso muda a conduta no plantão.']
-      ] }
-  ],
+  /* ---------- Blog ----------
+     As matérias e as categorias ficam em dados/blog.json e são editadas
+     pelo Painel de Criação (área da equipe de marketing).               */
 
   /* ---------- Quiz "Qual curso é a sua cara?" ----------
      Cada resposta soma pontos (score) para os cursos pelo id.            */
